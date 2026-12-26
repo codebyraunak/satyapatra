@@ -36,9 +36,8 @@ def _estimate_skew_angle(gray: np.ndarray) -> float:
         return 0.0
 
     angles: List[float] = []
-    for line in lines[:, 0]:
-        x1, y1, x2, y2 = line
-        dx, dy = x2 - x1, y2 - y1
+    for x1, y1, x2, y2 in np.asarray(lines).reshape(-1, 4):
+        dx, dy = int(x2) - int(x1), int(y2) - int(y1)
         if abs(dx) < 10:
             continue
         ang = math.degrees(math.atan2(dy, dx))
