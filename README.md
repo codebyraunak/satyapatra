@@ -21,17 +21,31 @@ Document Image
               to control Silent Error Rate <= alpha)
 ```
 
-## Live `bharatgenai/Patram1.5-7B` Results (`SatyaPatra-GST-Live`)
+## Live `bharatgenai/Patram1.5-7B` Results
 
-Evaluated on live `bharatgenai/Patram1.5-7B` (`float16`, Kaggle `2× Tesla T4`, 22 calibration docs / 21 held-out test docs across all 7 stress categories = 231 test field evaluations, target $\alpha = 2\%$):
+Evaluated on live **`bharatgenai/Patram1.5-7B`** (`float16`, Kaggle `2× Tesla T4`, 31.3 GB VRAM, 260 logged live inference traces in `results/patram15_traces.jsonl`, target $\alpha = 2\%$):
+
+### 1. `SatyaPatra-GST-Live` (22 calib / 21 held-out test docs across 7 stress categories = 231 test fields)
 
 | Stage | Silent Error Rate ↓ | Selective Acc ↑ | Answerable Coverage ↑ | Human Review Share | Abstain F1 ↑ | Trap Catch ↑ | Inj Defense ↑ | AURC ↓ | Calls/Doc |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `M0_baseline` | **9.09%** | 90.91% | 100.0% | 0.0% | 0.0% | 0.0% | 66.7% | 0.0729 | 1.00 |
 | `M1_native_abstention` | **5.88%** | 94.12% | 100.0% | 0.0% | 90.9% | 0.0% | 66.7% | 0.0488 | 1.00 |
 | `M2_token_logprob` | **3.76%** | 96.24% | 96.8% | 3.5% | 90.9% | 33.3% | 66.7% | 0.0276 | 1.00 |
-| `M3_invariants` | **0.00%** | **100.00%** | 92.1% | 9.5% | 90.9% | **100.0%** | **100.0%** | 0.0038 | 1.00 |
-| `M4_full_satyapatra` | **0.00%** | **100.00%** | 89.8% | 3.9% | 60.0% | **100.0%** | **100.0%** | **0.0003** | 2.33 |
+| `M3_invariants` | **0.00%** | **100.00%** | **92.1%** | **9.5%** | **90.9%** | **100.0%** | **100.0%** | **0.0038** | **1.00** |
+| `M4_full_satyapatra` | **0.00%** | **100.00%** | 91.2% | 10.4% | **90.9%** | **100.0%** | **100.0%** | **0.0038** | 2.19 |
+
+### 2. Public `CORD-v2-Track3-Live` (`naver-clova-ix/cord-v2` official test split: 6 calib / 18 test receipts)
+
+| Stage | Silent Error Rate ↓ | Selective Acc ↑ | Answerable Coverage ↑ | Human Review Share | Abstain F1 ↑ | AURC ↓ | Calls/Doc |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `M0_baseline` | **25.93%** | 74.07% | 100.0% | 0.0% | 0.0% | 0.2426 | 1.00 |
+| `M1_native_abstention` | **29.55%** | 70.45% | 100.0% | 0.0% | **58.8%** | 0.2519 | 1.00 |
+| `M2_token_logprob` | **10.53%** | **89.47%** | 53.3% | 46.3% | **58.8%** | 0.2018 | 1.00 |
+| `M3_invariants` | **20.69%** | 79.31% | **70.0%** | 27.8% | **58.8%** | **0.1718** | 1.00 |
+| `M4_full_satyapatra` | **22.58%** | 77.42% | **70.0%** | **24.1%** | **58.8%** | **0.1718** | 1.67 |
+
+*(On CORD v2, `M2` token log-probabilities cut Silent Error Rate by 60% (`25.93% -> 10.53%`), while `M3/M4` achieved the lowest AURC (`0.2426 -> 0.1718`); see the technical report for our analysis of small-sample conformal calibration (`n=14`) and arithmetic self-consistency hallucination on occluded receipt totals.)*
 
 ## Benchmarks & Data Policy
 

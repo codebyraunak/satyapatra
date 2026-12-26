@@ -8,6 +8,7 @@ venv/
 .env
 *.hf_token
 *.zip
+*.pdf
 DEMO_SCRIPT.md
 REPORT.md
 data/generated/
