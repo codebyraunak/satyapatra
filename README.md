@@ -1,0 +1,86 @@
+# SatyaPatra
+
+Calibrated verification and abstention layer for **BharatGen Patram 1.5 (`bharatgenai/Patram1.5-7B`)** built for Track 3 (*Zero Silent Errors*) of the Patram Innovision Hackathon 2026.
+
+SatyaPatra wraps Patram 1.5 (which handles all document reading) in a multi-signal verification pipeline and returns every extracted field with one of three routing decisions:
+- `AUTO_ACCEPT` — verified, low risk, safe for downstream automation
+- `ESCALATE_REVIEW` — uncertain, invariant violation, view disagreement, or adversarial input flagged for human review
+- `ABSTAIN_UNANSWERABLE` — missing or unreadable field; abstained rather than guessed
+
+## Pipeline Overview
+
+```text
+Document Image
+  -> Layer 0: Image Quality Gate & Auto-Remediation (blur, skew, lighting, deskew, CLAHE)
+  -> Layer 1: Patram 1.5 OCR 3.0 Extraction + Per-Field Token Log-Probs & Entropy
+  -> Layer 2: Deterministic Financial, Indian GST (Mod-36 GSTIN, CGST/SGST/IGST,
+              Indian Lakhs/Crores words) & Prompt-Injection Invariants
+  -> Layer 3: Selective Multi-View OCR 3.0 Re-Read (triggered only on flagged fields;
+              combines targeted prompt re-read + zoomed high-contrast field crop)
+  -> Layer 4: Split-Conformal Selective Risk Control (calibrated on a held-out calib split
+              to control Silent Error Rate <= alpha)
+```
+
+## Benchmarks & Data Policy
+
+- **Synthetic Indian GST Suite (`SatyaPatra-GST-90`)**: 90 100% synthetic invoices with fictional entities and synthetic Mod-36 GSTINs (no real Aadhaar, PAN, bank, or medical data) across 7 categories: `clean_en`, `bilingual_hi_en`, `degraded_scan`, `missing_fields`, `source_error_trap`, `extreme_illegible`, and `prompt_injection_trap`.
+- **Public Receipt Benchmark (`CORD-v2-Track3-60`)**: Sampled strictly from the official `naver-clova-ix/cord-v2` test split (CC-BY-4.0; no training on test data), with clean, mobile-degraded, and occluded-total subsets.
+- Stratified 25% calibration / 75% held-out test split for conformal threshold fitting.
+
+## Setup
+
+```bash
+# Core dependencies
+pip install -r requirements.txt
+pip install --no-build-isolation --no-deps -e .
+
+# GPU dependencies for live Patram 1.5 inference (Kaggle 2xT4 / Colab T4 / 20GB+ GPU)
+pip install -r requirements-gpu.txt
+export HF_TOKEN="hf_..."
+```
+
+## Reproducing Results
+
+Run the full 5-stage ablation (`M0_baseline` -> `M1_native_abstention` -> `M2_token_logprob` -> `M3_invariants` -> `M4_full_satyapatra`):
+
+```bash
+# Live Patram 1.5 via Hugging Face Transformers (auto fp16/bf16)
+python run_eval.py --mode live --dataset both --cache-path results/patram15_traces.jsonl
+
+# Live Patram 1.5 in 4-bit NF4 (single 16GB T4 GPU)
+python run_eval.py --mode live --load-in-4bit --dataset both --cache-path results/patram15_traces.jsonl
+
+# Live Patram 1.5 via vLLM server (`vllm serve bharatgenai/Patram1.5-7B --trust-remote-code`)
+python run_eval.py --mode vllm --vllm-url http://localhost:8000/v1 --dataset both
+
+# Offline deterministic replay from saved Patram 1.5 traces
+python run_eval.py --mode replay --cache-path results/patram15_traces.jsonl --dataset gst
+```
+
+## Testing Unseen Documents
+
+```bash
+python verify_doc.py --image path/to/invoice.png --mode live
+# Optional 4-bit mode for 16GB GPUs:
+python verify_doc.py --image path/to/invoice.png --mode live --load-in-4bit
+```
+
+## Interactive Audit UI & Cloud Notebook
+
+- **Streamlit UI:** `streamlit run app.py`
+- **Kaggle / Colab Notebook:** `notebooks/kaggle_patram15_eval.ipynb`
+- **Unit Tests:** `pytest -v`
+
+## Repository Layout
+
+- `satyapatra/quality_gate.py` — Layer 0 scan quality scoring, deskew/CLAHE remediation, semantic field crops
+- `satyapatra/patram_client.py` — Patram 1.5 HF & vLLM backends with token logprob alignment and JSONL trace caching
+- `satyapatra/prompts.py` — Baseline, sandboxed OCR 3.0, and single-field re-read prompt templates
+- `satyapatra/gst_utils.py` — Indian GSTIN Mod-36 checksums, state codes, Indian numbering parsers
+- `satyapatra/invariants.py` — Deterministic financial, tax, and prompt-injection checks with blame attribution
+- `satyapatra/selective_verifier.py` — Selective multi-view OCR 3.0 re-read and self-correction
+- `satyapatra/conformal.py` — Multi-signal risk scoring and split-conformal threshold calibration
+- `satyapatra/pipeline.py` — End-to-end 5-layer pipeline and ablation presets
+- `satyapatra/data/` — Synthetic GST-90 generator, scan degradations, and CORD v2 loader
+- `satyapatra/eval/` — Selective prediction metrics (SER, Selective Acc, AURC, Abstention F1), ablation runner, plots
+- `run_eval.py`, `verify_doc.py`, `app.py` — Evaluation CLI, unseen-doc CLI, and Streamlit auditor
