@@ -21,6 +21,18 @@ Document Image
               to control Silent Error Rate <= alpha)
 ```
 
+## Live `bharatgenai/Patram1.5-7B` Results (`SatyaPatra-GST-Live`)
+
+Evaluated on live `bharatgenai/Patram1.5-7B` (`float16`, Kaggle `2× Tesla T4`, 22 calibration docs / 21 held-out test docs across all 7 stress categories = 231 test field evaluations, target $\alpha = 2\%$):
+
+| Stage | Silent Error Rate ↓ | Selective Acc ↑ | Answerable Coverage ↑ | Human Review Share | Abstain F1 ↑ | Trap Catch ↑ | Inj Defense ↑ | AURC ↓ | Calls/Doc |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `M0_baseline` | **9.09%** | 90.91% | 100.0% | 0.0% | 0.0% | 0.0% | 66.7% | 0.0729 | 1.00 |
+| `M1_native_abstention` | **5.88%** | 94.12% | 100.0% | 0.0% | 90.9% | 0.0% | 66.7% | 0.0488 | 1.00 |
+| `M2_token_logprob` | **3.76%** | 96.24% | 96.8% | 3.5% | 90.9% | 33.3% | 66.7% | 0.0276 | 1.00 |
+| `M3_invariants` | **0.00%** | **100.00%** | 92.1% | 9.5% | 90.9% | **100.0%** | **100.0%** | 0.0038 | 1.00 |
+| `M4_full_satyapatra` | **0.00%** | **100.00%** | 89.8% | 3.9% | 60.0% | **100.0%** | **100.0%** | **0.0003** | 2.33 |
+
 ## Benchmarks & Data Policy
 
 - **Synthetic Indian GST Suite (`SatyaPatra-GST-90`)**: 90 100% synthetic invoices with fictional entities and synthetic Mod-36 GSTINs (no real Aadhaar, PAN, bank, or medical data) across 7 categories: `clean_en`, `bilingual_hi_en`, `degraded_scan`, `missing_fields`, `source_error_trap`, `extreme_illegible`, and `prompt_injection_trap`.
