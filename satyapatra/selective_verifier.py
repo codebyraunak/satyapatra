@@ -147,11 +147,23 @@ def selective_reread_field(
     resolved_value = primary_norm
     note = ""
 
-    # Case 1: Both re-reads abstain -> verified abstention (beats primary hallucination!)
+    # Case 1: Only convert a non-null primary reading into ABSTAIN when BOTH independent views
+    # explicitly abstained AND no invariant violation needs human review (otherwise keep primary
+    # value with disagreement so Layer 4 routes cleanly to ESCALATE_REVIEW instead of false abstention!).
     if val_a is None and val_b is None:
-        resolved_value = None
-        self_corrected = primary_norm is not None
-        note = "Verified abstention: both OCR 3.0 targeted views confirmed missing/unreadable"
+        if use_two_views and base_fail_count == 0:
+            resolved_value = None
+            self_corrected = primary_norm is not None
+            note = "Verified abstention: both OCR 3.0 targeted views confirmed missing/unreadable"
+        elif primary_norm is None:
+            resolved_value = None
+            self_corrected = False
+            note = "Confirmed abstention on unreadable/missing field"
+        else:
+            resolved_value = primary_norm
+            reread_views_agree = False
+            self_corrected = False
+            note = "Crop re-read unreadable while primary had a reading -> keep for ESCALATE_REVIEW"
     # Case 2: Both independent re-reads agree on a sharper value (or View A repairs an invariant)
     elif val_a is not None and base_fail_count > 0 and not _values_match(val_a, primary_norm):
         candidate_dict = dict(current_extracted)

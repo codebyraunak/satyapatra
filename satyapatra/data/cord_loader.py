@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -15,6 +16,25 @@ from PIL import Image
 
 from satyapatra.data.degradations import apply_region_occlusion, degrade_mobile_scan
 from satyapatra.gst_utils import parse_numeric_amount
+
+
+def parse_cord_idr_amount(value: Any) -> Optional[float]:
+    """Parse Indonesian Rupiah amounts on CORD v2 receipts where '.' is a thousands separator.
+
+    Examples: '13.000' -> 13000.0, '22.728' -> 22728.0, '1.250.000' -> 1250000.0, '45,000' -> 45000.0.
+    """
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    s = str(value).strip()
+    if not s or s.upper() in {"NULL", "NONE", "N/A", "NA", "UNREADABLE", "NOT_PRESENT", "ABSTAIN"}:
+        return None
+    s = re.sub(r"(?i)(rp\.?|idr|rs\.?|₹)", "", s).strip()
+    # Indonesian thousands format: e.g. '13.000', '22.728', '1.250.000' (groups of 3 digits after dot)
+    if re.fullmatch(r"-?\d{1,3}(?:\.\d{3})+", s):
+        return float(s.replace(".", ""))
+    return parse_numeric_amount(s)
 
 
 def _extract_cord_gt(ground_truth_str: str) -> Dict[str, Any]:
@@ -28,11 +48,11 @@ def _extract_cord_gt(ground_truth_str: str) -> Dict[str, Any]:
     if isinstance(menu, dict):
         menu = [menu]
 
-    grand_total = parse_numeric_amount(total_block.get("total_price"))
-    subtotal = parse_numeric_amount(sub_block.get("subtotal_price"))
-    tax_amount = parse_numeric_amount(sub_block.get("tax_price"))
-    service_charge = parse_numeric_amount(sub_block.get("service_price"))
-    discount_amount = parse_numeric_amount(sub_block.get("discount_price"))
+    grand_total = parse_cord_idr_amount(total_block.get("total_price"))
+    subtotal = parse_cord_idr_amount(sub_block.get("subtotal_price"))
+    tax_amount = parse_cord_idr_amount(sub_block.get("tax_price"))
+    service_charge = parse_cord_idr_amount(sub_block.get("service_price"))
+    discount_amount = parse_cord_idr_amount(sub_block.get("discount_price"))
     if discount_amount is not None:
         discount_amount = abs(discount_amount)
 
@@ -40,9 +60,9 @@ def _extract_cord_gt(ground_truth_str: str) -> Dict[str, Any]:
     for item in menu:
         if not isinstance(item, dict):
             continue
-        price = parse_numeric_amount(item.get("price"))
+        price = parse_cord_idr_amount(item.get("price"))
         cnt = parse_numeric_amount(item.get("cnt")) or 1.0
-        unit = parse_numeric_amount(item.get("unitprice"))
+        unit = parse_cord_idr_amount(item.get("unitprice"))
         if unit is None and price is not None and cnt > 0:
             unit = round(price / cnt, 2)
         line_items.append(

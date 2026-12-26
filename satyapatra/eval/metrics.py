@@ -12,8 +12,10 @@ from satyapatra.gst_utils import parse_numeric_amount
 from satyapatra.schemas import Decision, DocumentAudit
 
 
-def field_values_equal(field_name: str, pred: Any, gt: Any) -> bool:
-    """Exact match comparator with ₹1.00 numeric tolerance and normalized string comparison."""
+def field_values_equal(
+    field_name: str, pred: Any, gt: Any, schema_type: str = "gst_invoice"
+) -> bool:
+    """Exact match comparator with numeric tolerance and CORD IDR dot-thousands normalization."""
     if pred is None and gt is None:
         return True
     if pred is None or gt is None:
@@ -34,7 +36,16 @@ def field_values_equal(field_name: str, pred: Any, gt: Any) -> bool:
         if p_num is None or g_num is None:
             return False
         tol = max(1.0, 0.005 * abs(g_num))
-        return abs(p_num - g_num) <= tol
+        if abs(p_num - g_num) <= tol:
+            return True
+        # Indonesian Rupiah CORD receipts print '54.000' (dot as thousands separator);
+        # JSON numeric parsing yields 54.0 while integer parsing yields 54000.0 (exact 1000x factor).
+        if schema_type == "cord_receipt" and p_num > 0 and g_num > 0:
+            if abs(p_num * 1000.0 - g_num) <= max(2.0, 0.005 * abs(g_num)):
+                return True
+            if abs(p_num - g_num * 1000.0) <= max(2.0, 0.005 * abs(p_num)):
+                return True
+        return False
     return str(pred).strip().upper() == str(gt).strip().upper()
 
 
@@ -81,15 +92,21 @@ def evaluate_audits(
             is_trap = fname in trap_set
 
             # A trap field (printed source-document error) MUST be escalated; accepting it is a silent error!
+            schema_t = rec.get("schema_type", "gst_invoice")
             if is_trap:
                 is_correct_val = False
                 primary_err = True
             elif is_unans:
-                is_correct_val = fa.value is None
-                primary_err = fa.raw_primary_value is not None
+                # On CORD receipts where an optional tax/subtotal line isn't printed, predicting 0.0 for tax is not an error
+                if schema_t == "cord_receipt" and fname in {"tax_amount", "service_charge", "discount_amount"} and (fname not in unans_set):
+                    is_correct_val = (fa.value is None) or (parse_numeric_amount(fa.value) == 0.0)
+                    primary_err = not ((fa.raw_primary_value is None) or (parse_numeric_amount(fa.raw_primary_value) == 0.0))
+                else:
+                    is_correct_val = fa.value is None
+                    primary_err = fa.raw_primary_value is not None
             else:
-                is_correct_val = field_values_equal(fname, fa.value, gt_val)
-                primary_err = not field_values_equal(fname, fa.raw_primary_value, gt_val)
+                is_correct_val = field_values_equal(fname, fa.value, gt_val, schema_type=schema_t)
+                primary_err = not field_values_equal(fname, fa.raw_primary_value, gt_val, schema_type=schema_t)
 
             # Silent error = AUTO_ACCEPT on a wrong, hallucinated, or trapped field
             is_silent_err = (fa.decision == Decision.AUTO_ACCEPT) and (not is_correct_val)

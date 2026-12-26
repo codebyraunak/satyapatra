@@ -165,7 +165,7 @@ def verify_gst_invariants(
                 description="(Subtotal - Discount) + CGST + SGST + IGST == Grand Total",
                 passed=passed,
                 severity="high",
-                involved_fields=blamed if not passed else ["subtotal", "cgst_amount", "sgst_amount", "igst_amount", "grand_total"],
+                involved_fields=blamed if not passed else ["subtotal", "discount_amount", "cgst_amount", "sgst_amount", "igst_amount", "grand_total"],
                 expected=expected_total,
                 observed=round(grand_total, 2),
                 detail=(

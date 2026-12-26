@@ -45,7 +45,9 @@ def _build_calib_samples(
             elif is_unans:
                 is_err = fa.value is not None
             else:
-                is_err = not field_values_equal(fname, fa.value, gt_val)
+                is_err = not field_values_equal(
+                    fname, fa.value, gt_val, schema_type=rec.get("schema_type", "gst_invoice")
+                )
             samples.append(
                 {
                     "risk_score": fa.risk_score,
