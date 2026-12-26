@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+.env
+*.hf_token
+*.zip
+DEMO_SCRIPT.md
+REPORT.md
+data/generated/
+results/live_cache/
+results/*_dryrun/
+!results/sample_reports/.gitkeep
