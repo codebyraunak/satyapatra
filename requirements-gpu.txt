@@ -1,7 +1,7 @@
 # GPU / Cloud dependencies for running BharatGen Patram 1.5 (bharatgenai/Patram1.5-7B)
 # Recommended on Kaggle GPU T4 x2 (30GB VRAM free) or Google Colab T4 (16GB, 4-bit)
 -r requirements.txt
-transformers>=4.57.6
+transformers==4.57.6
 torch>=2.4.0
 accelerate>=0.34.0
 einops>=0.8.0
