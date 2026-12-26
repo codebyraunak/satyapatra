@@ -146,7 +146,7 @@ def remediate_image(
         applied.append(f"auto_deskew({rep.estimated_skew_deg:+.1f}deg)")
 
     # 2. CLAHE illumination & contrast normalization if dark/uneven/low contrast
-    if rep.mean_brightness < 185.0 or rep.contrast_std < 42.0 or "MODERATE_BLUR" in rep.flags:
+    if rep.mean_brightness < 175.0 or rep.contrast_std < 38.0 or "MODERATE_BLUR" in rep.flags or "SEVERE_BLUR" in rep.flags:
         bgr = cv2.cvtColor(np.array(out), cv2.COLOR_RGB2BGR)
         lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)
         l_ch, a_ch, b_ch = cv2.split(lab)
@@ -156,8 +156,8 @@ def remediate_image(
         out = Image.fromarray(merged)
         applied.append("clahe_lighting_norm")
 
-    # 3. Gentle unsharp mask for mild/moderate blur
-    if rep.blur_score < 160.0:
+    # 3. Gentle unsharp mask for mild/moderate blur (leave crisp scans untouched)
+    if rep.blur_score < 115.0:
         out = out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=135, threshold=3))
         applied.append("unsharp_mask")
 

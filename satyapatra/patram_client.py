@@ -282,6 +282,7 @@ class CachedTraceStore:
         self._records[resp.cache_key] = entry
         with open(self.path, "a", encoding="utf-8") as f:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            f.flush()
 
 
 class HuggingFacePatramBackend(BasePatramBackend):

@@ -166,7 +166,7 @@ class SatyaPatraPipeline:
         primary_resp = self.backend.query(
             work_img,
             prompt,
-            max_new_tokens=1024,
+            max_new_tokens=560,
             tag=primary_tag,
             context_meta={**(context_meta or {}), "doc_id": doc_id},
         )
@@ -216,6 +216,11 @@ class SatyaPatraPipeline:
             # Rank candidate fields needing targeted OCR 3.0 re-read (highest priority first)
             candidates_ranked: List[tuple[int, str, List[str]]] = []
             for f in fields:
+                # Invariant-verified fast path: if a field ALREADY passed a deterministic
+                # mathematical or Mod-36 checksum invariant with zero failures, skip expensive
+                # re-reads (avoids wasting GPU calls and prevents false abstention on valid fields).
+                if passed_by_field[f] and not failed_by_field[f] and primary_norm_values[f] is not None:
+                    continue
                 reasons_trig: List[str] = []
                 priority = 0
                 unc = primary_resp.field_uncertainties.get(f, TokenUncertainty())
