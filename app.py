@@ -212,6 +212,8 @@ def main() -> None:
                 chosen_audit = DocumentAudit(**next(a for a in audits_raw if a["doc_id"] == pick))
                 img_guess = Path("data/generated/gst90/images") / f"{pick}.png"
                 if not img_guess.exists():
+                    img_guess = Path("data/generated/cord24/images") / f"{pick}.png"
+                if not img_guess.exists():
                     img_guess = Path("data/generated/cord60/images") / f"{pick}.png"
                 orig = Image.open(img_guess) if img_guess.exists() else None
                 render_audit_view(chosen_audit, orig)

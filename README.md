@@ -89,8 +89,11 @@ python run_eval.py --mode live --load-in-4bit --dataset both --cache-path result
 # Live Patram 1.5 via vLLM server (`vllm serve bharatgenai/Patram1.5-7B --trust-remote-code`)
 python run_eval.py --mode vllm --vllm-url http://localhost:8000/v1 --dataset both
 
-# Offline deterministic replay from saved Patram 1.5 traces
+# Offline deterministic replay from saved Patram 1.5 traces (CPU, no GPU required)
 python run_eval.py --mode replay --cache-path results/patram15_traces.jsonl --dataset gst
+
+# Replay BOTH synthetic GST and public CORD v2 (requires `pip install datasets` for official cord-v2 images)
+python run_eval.py --mode replay --cache-path results/patram15_traces.jsonl --dataset both
 ```
 
 ## Testing Unseen Documents

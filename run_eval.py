@@ -47,12 +47,26 @@ def _load_or_build_gst(data_dir: Path, seed: int, regenerate: bool = False):
     return generate_gst_benchmark(data_dir / "gst90", seed=seed)
 
 
-def _load_or_build_cord(data_dir: Path, seed: int, regenerate: bool = False):
-    manifest = data_dir / "cord60" / "manifest.json"
+def _load_or_build_cord(
+    data_dir: Path,
+    seed: int,
+    n_clean: int = 8,
+    n_degraded: int = 8,
+    n_occluded: int = 8,
+    regenerate: bool = False,
+):
+    tag = f"cord{n_clean + n_degraded + n_occluded}"
+    manifest = data_dir / tag / "manifest.json"
     if manifest.exists() and not regenerate:
         with open(manifest, "r", encoding="utf-8") as f:
             return json.load(f)["records"]
-    return prepare_cord_benchmark(data_dir / "cord60", seed=seed)
+    return prepare_cord_benchmark(
+        data_dir / tag,
+        n_clean=n_clean,
+        n_degraded=n_degraded,
+        n_occluded=n_occluded,
+        seed=seed,
+    )
 
 
 def _build_backend(args: argparse.Namespace) -> BasePatramBackend:
@@ -99,7 +113,7 @@ def main() -> None:
         "--dataset",
         choices=["gst", "cord", "both"],
         default="gst",
-        help="Benchmark suite: synthetic Indian GST-90, public CORD v2-60, or both",
+        help="Benchmark suite: synthetic Indian GST, public CORD v2, or both",
     )
     parser.add_argument("--model-id", default="bharatgenai/Patram1.5-7B")
     parser.add_argument("--load-in-4bit", action="store_true", help="4-bit NF4 quantization for 16GB T4 GPUs")
@@ -115,6 +129,12 @@ def main() -> None:
         type=int,
         default=-1,
         help="Stratified test docs per GST category (defaults to 3 in replay mode to match cached live traces, 0=all)",
+    )
+    parser.add_argument(
+        "--cord-per-cat",
+        type=int,
+        default=8,
+        help="Receipts per CORD v2 category (clean/degraded/occluded; default 8 = 24 docs matching cached live traces)",
     )
     parser.add_argument(
         "--single-crop-reread",
@@ -155,7 +175,14 @@ def main() -> None:
             bname = "SatyaPatra-GST-Live" if args.mode in ("live", "vllm", "replay") else "SatyaPatra-GST-90"
             sub_out = out_root / f"gst_{args.mode}"
         else:
-            records = _load_or_build_cord(data_dir, seed=args.seed, regenerate=args.regenerate_data)
+            records = _load_or_build_cord(
+                data_dir,
+                seed=args.seed,
+                n_clean=args.cord_per_cat,
+                n_degraded=args.cord_per_cat,
+                n_occluded=args.cord_per_cat,
+                regenerate=args.regenerate_data,
+            )
             bname = "CORD-v2-Track3-Live"
             sub_out = out_root / f"cord_{args.mode}"
 

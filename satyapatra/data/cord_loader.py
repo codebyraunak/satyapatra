@@ -133,7 +133,15 @@ def prepare_cord_benchmark(
     img_dir = out_path / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
 
-    ds = load_dataset("naver-clova-ix/cord-v2", split="test")
+    try:
+        # Load only the official test parquet shard (~10x faster than downloading train+val+test)
+        ds = load_dataset(
+            "naver-clova-ix/cord-v2",
+            data_files={"test": "data/test-*.parquet"},
+            split="test",
+        )
+    except Exception:
+        ds = load_dataset("naver-clova-ix/cord-v2", split="test")
     rng = random.Random(seed)
     indices = list(range(len(ds)))
     rng.shuffle(indices)
