@@ -168,7 +168,7 @@ def run_benchmark_ablation(
         json.dump(full_failures, f, indent=2, ensure_ascii=False)
     if full_audits_dump:
         with open(out_path / "m4_sample_audits.json", "w", encoding="utf-8") as f:
-            json.dump(full_audits_dump[:15], f, indent=2, ensure_ascii=False)
+            json.dump(full_audits_dump[:30], f, indent=2, ensure_ascii=False)
 
     plot_paths = generate_eval_plots(ablation_summary, out_path / "plots", title_prefix=benchmark_name)
     report["plot_paths"] = [str(p) for p in plot_paths]

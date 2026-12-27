@@ -1,0 +1,237 @@
+[
+  {
+    "doc_id": "cord_clean_03_idx91",
+    "category": "cord_clean",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 21000.0,
+    "pred_value": 21.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.8614,
+    "reasons": [
+      "low_token_prob(0.53)",
+      "high_token_entropy(1.02)",
+      "invariant_failed(CORD_LINE_SUM_CHECK)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_06_idx1",
+    "category": "cord_clean",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 91000.0,
+    "pred_value": 91000.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.72,
+    "reasons": [
+      "invariant_verified(3)",
+      "severe_scan_degradation(Q=0.59)"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_08_idx15",
+    "category": "cord_clean",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 63000.0,
+    "pred_value": 70.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.65)",
+      "high_token_entropy(0.69)",
+      "invariant_failed(CORD_TOTAL_EQUATION)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_04_idx55",
+    "category": "cord_degraded",
+    "field_name": "subtotal",
+    "failure_type": "SILENT_ERROR",
+    "gt_value": null,
+    "pred_value": 54.0,
+    "decision": "AUTO_ACCEPT",
+    "risk_score": 0.3956,
+    "reasons": [
+      "low_token_prob(0.54)",
+      "high_token_entropy(1.40)",
+      "invariant_verified(2)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_05_idx56",
+    "category": "cord_degraded",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 8181.0,
+    "pred_value": 8181.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.62)",
+      "high_token_entropy(0.96)",
+      "invariant_failed(CORD_TOTAL_EQUATION)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_05_idx56",
+    "category": "cord_degraded",
+    "field_name": "tax_amount",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 818.0,
+    "pred_value": 818.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "invariant_failed(CORD_TOTAL_EQUATION)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_05_idx56",
+    "category": "cord_degraded",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 8999.0,
+    "pred_value": 1001.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.77)",
+      "high_token_entropy(1.19)",
+      "invariant_failed(CORD_TOTAL_EQUATION)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_07_idx45",
+    "category": "cord_degraded",
+    "field_name": "subtotal",
+    "failure_type": "SILENT_ERROR",
+    "gt_value": null,
+    "pred_value": 88.0,
+    "decision": "AUTO_ACCEPT",
+    "risk_score": 0.2508,
+    "reasons": [
+      "low_token_prob(0.66)",
+      "high_token_entropy(0.86)",
+      "invariant_verified(2)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_08_idx48",
+    "category": "cord_degraded",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 22728.0,
+    "pred_value": 22.728,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.40)",
+      "high_token_entropy(1.67)",
+      "invariant_failed(CORD_TOTAL_EQUATION,CORD_LINE_SUM_CHECK)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_08_idx48",
+    "category": "cord_degraded",
+    "field_name": "tax_amount",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 2272.0,
+    "pred_value": 2.272,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "invariant_failed(CORD_TOTAL_EQUATION)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_08_idx48",
+    "category": "cord_degraded",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 25000.0,
+    "pred_value": 100.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.48)",
+      "high_token_entropy(1.15)",
+      "invariant_failed(CORD_TOTAL_EQUATION,CORD_LINE_SUM_CHECK)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_03_idx21",
+    "category": "cord_occluded_total",
+    "field_name": "subtotal",
+    "failure_type": "SILENT_ERROR",
+    "gt_value": null,
+    "pred_value": 38.0,
+    "decision": "AUTO_ACCEPT",
+    "risk_score": 0.3026,
+    "reasons": [
+      "low_token_prob(0.53)",
+      "high_token_entropy(0.75)",
+      "invariant_verified(2)"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_03_idx21",
+    "category": "cord_occluded_total",
+    "field_name": "tax_amount",
+    "failure_type": "SILENT_ERROR",
+    "gt_value": null,
+    "pred_value": 3.0,
+    "decision": "AUTO_ACCEPT",
+    "risk_score": 0.3134,
+    "reasons": [
+      "low_token_prob(0.66)",
+      "high_token_entropy(1.27)",
+      "invariant_verified(1)"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_03_idx21",
+    "category": "cord_occluded_total",
+    "field_name": "grand_total",
+    "failure_type": "SILENT_ERROR",
+    "gt_value": null,
+    "pred_value": 41.0,
+    "decision": "AUTO_ACCEPT",
+    "risk_score": 0.2268,
+    "reasons": [
+      "low_token_prob(0.72)",
+      "high_token_entropy(0.92)",
+      "invariant_verified(3)"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_05_idx96",
+    "category": "cord_occluded_total",
+    "field_name": "grand_total",
+    "failure_type": "SILENT_ERROR",
+    "gt_value": null,
+    "pred_value": 41000.0,
+    "decision": "AUTO_ACCEPT",
+    "risk_score": 0.01,
+    "reasons": [
+      "invariant_verified(3)"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_06_idx80",
+    "category": "cord_occluded_total",
+    "field_name": "grand_total",
+    "failure_type": "SILENT_ERROR",
+    "gt_value": null,
+    "pred_value": 25.0,
+    "decision": "AUTO_ACCEPT",
+    "risk_score": 0.01,
+    "reasons": [
+      "invariant_verified(3)"
+    ]
+  }
+]

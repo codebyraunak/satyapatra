@@ -150,7 +150,10 @@ def main() -> None:
 
     if mode == "Inspect Recorded Evaluation Results":
         results_root = Path("results")
-        summary_files = sorted(results_root.glob("**/metrics_summary.json")) if results_root.exists() else []
+        summary_files = sorted(
+            results_root.glob("**/metrics_summary.json"),
+            key=lambda p: (0 if "live" in p.parent.name else 1, p.parent.name),
+        ) if results_root.exists() else []
         if not summary_files:
             st.warning(
                 "No saved evaluation runs found in `results/`. Run `python run_eval.py --mode live` on Kaggle/GPU "

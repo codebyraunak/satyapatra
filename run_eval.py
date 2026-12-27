@@ -21,6 +21,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import json
 import sys
 from pathlib import Path
@@ -35,6 +36,7 @@ from satyapatra.patram_client import (
     SimulatedPatramBackend,
     VLLMPatramBackend,
 )
+from satyapatra.pipeline import PipelineConfig
 
 
 def _load_or_build_gst(data_dir: Path, seed: int, regenerate: bool = False):
@@ -108,8 +110,31 @@ def main() -> None:
     parser.add_argument("--target-alpha", type=float, default=0.02, help="Conformal target Silent Error Rate")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--regenerate-data", action="store_true")
+    parser.add_argument(
+        "--test-per-cat",
+        type=int,
+        default=-1,
+        help="Stratified test docs per GST category (defaults to 3 in replay mode to match cached live traces, 0=all)",
+    )
+    parser.add_argument(
+        "--single-crop-reread",
+        action="store_true",
+        help="Use fast single zoomed-crop OCR 3.0 re-read (enabled automatically in replay mode)",
+    )
     parser.add_argument("--max-docs", type=int, default=0, help="Optional cap for quick smoke tests (0=all)")
     args = parser.parse_args()
+
+    if args.mode == "replay" or args.single_crop_reread:
+        _orig_preset = PipelineConfig.preset
+
+        @classmethod  # type: ignore[misc]
+        def _fast_preset(cls, name, conformal=None):
+            cfg = _orig_preset(name, conformal=conformal)
+            cfg.use_two_view_reread = False
+            cfg.max_reread_fields_per_doc = 2
+            return cfg
+
+        PipelineConfig.preset = _fast_preset  # type: ignore[assignment]
 
     data_dir = Path(args.data_dir)
     out_root = Path(args.output_dir)
@@ -119,12 +144,20 @@ def main() -> None:
     for suite in suites:
         if suite == "gst":
             records = _load_or_build_gst(data_dir, seed=args.seed, regenerate=args.regenerate_data)
-            bname = "SatyaPatra-GST-90"
-            sub_out = out_root / f"gst90_{args.mode}"
+            test_per_cat = 3 if (args.test_per_cat == -1 and args.mode == "replay") else max(0, args.test_per_cat)
+            if test_per_cat > 0:
+                calib_recs = [r for r in records if r.get("split") == "calib"]
+                by_cat = defaultdict(list)
+                for r in records:
+                    if r.get("split") != "calib":
+                        by_cat[r["category"]].append(r)
+                records = calib_recs + [r for c in sorted(by_cat) for r in by_cat[c][:test_per_cat]]
+            bname = "SatyaPatra-GST-Live" if args.mode in ("live", "vllm", "replay") else "SatyaPatra-GST-90"
+            sub_out = out_root / f"gst_{args.mode}"
         else:
             records = _load_or_build_cord(data_dir, seed=args.seed, regenerate=args.regenerate_data)
-            bname = "CORD-v2-Track3-60"
-            sub_out = out_root / f"cord60_{args.mode}"
+            bname = "CORD-v2-Track3-Live"
+            sub_out = out_root / f"cord_{args.mode}"
 
         if args.max_docs > 0:
             records = records[: args.max_docs]

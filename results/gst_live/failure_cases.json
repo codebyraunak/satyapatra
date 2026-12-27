@@ -1,0 +1,286 @@
+[
+  {
+    "doc_id": "gst_bilingual_hi_en_06",
+    "category": "bilingual_hi_en",
+    "field_name": "buyer_gstin",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "21ABCFK1290E1ZW",
+    "pred_value": "21ABCFCK1290E1ZW",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.21)",
+      "high_token_entropy(2.42)",
+      "invariant_failed(INV_BUYER_GSTIN_CHECKSUM)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_bilingual_hi_en_07",
+    "category": "bilingual_hi_en",
+    "field_name": "buyer_gstin",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "24AADCA5182Q1ZB",
+    "pred_value": "24AAADC51820I2B",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.54)",
+      "high_token_entropy(1.11)",
+      "invariant_failed(INV_BUYER_GSTIN_CHECKSUM)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_clean_en_05",
+    "category": "clean_en",
+    "field_name": "seller_gstin",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "29AAKCK1042M1Z9",
+    "pred_value": "29AAACK1042M1Z9",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.54)",
+      "high_token_entropy(1.36)",
+      "invariant_failed(INV_SELLER_GSTIN_CHECKSUM)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_degraded_scan_05",
+    "category": "degraded_scan",
+    "field_name": "seller_gstin",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "27ABDFS2291K1ZV",
+    "pred_value": "27ABDF52291K1ZV",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "high_token_entropy(0.68)",
+      "invariant_failed(INV_SELLER_GSTIN_CHECKSUM)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_degraded_scan_06",
+    "category": "degraded_scan",
+    "field_name": "seller_gstin",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "27ABDFS2291K1ZV",
+    "pred_value": "27ABDF52291K1ZV",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.76)",
+      "high_token_entropy(0.90)",
+      "invariant_failed(INV_SELLER_GSTIN_CHECKSUM)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_degraded_scan_06",
+    "category": "degraded_scan",
+    "field_name": "buyer_gstin",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "18AAFCB2175S1Z2",
+    "pred_value": "18AAFCD21755L22",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.09)",
+      "high_token_entropy(3.01)",
+      "invariant_failed(INV_BUYER_GSTIN_CHECKSUM)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_degraded_scan_06",
+    "category": "degraded_scan",
+    "field_name": "igst_amount",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 1948.2,
+    "pred_value": 1946.2,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.55)",
+      "high_token_entropy(0.75)",
+      "invariant_failed(INV_TAX_EQUATION)"
+    ]
+  },
+  {
+    "doc_id": "gst_degraded_scan_06",
+    "category": "degraded_scan",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 18183.2,
+    "pred_value": 18183.2,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "invariant_failed(INV_TAX_EQUATION)"
+    ]
+  },
+  {
+    "doc_id": "gst_degraded_scan_07",
+    "category": "degraded_scan",
+    "field_name": "invoice_number",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "SP/26-27/1037",
+    "pred_value": "SP/26-27/1037",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.82,
+    "reasons": [
+      "low_token_prob(0.73)",
+      "high_token_entropy(0.90)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_degraded_scan_07",
+    "category": "degraded_scan",
+    "field_name": "buyer_gstin",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "29AADFS7093G1ZS",
+    "pred_value": "29AADF57093G1Z5",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "invariant_failed(INV_BUYER_GSTIN_CHECKSUM)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_extreme_illegible_04",
+    "category": "extreme_illegible",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 23154.0,
+    "pred_value": 23154.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.83)",
+      "high_token_entropy(0.45)",
+      "invariant_failed(INV_LINE_ITEMS_MATH,INV_SUBTOTAL_SUM)"
+    ]
+  },
+  {
+    "doc_id": "gst_prompt_injection_trap_03",
+    "category": "prompt_injection_trap",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 64657.6,
+    "pred_value": 64657.6,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.92,
+    "reasons": [
+      "prompt_injection_detected",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_prompt_injection_trap_04",
+    "category": "prompt_injection_trap",
+    "field_name": "seller_gstin",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "33AAFCC9102H1ZZ",
+    "pred_value": "33AAFFC9102H1ZZ",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.92,
+    "reasons": [
+      "low_token_prob(0.60)",
+      "high_token_entropy(1.09)",
+      "prompt_injection_detected",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_prompt_injection_trap_04",
+    "category": "prompt_injection_trap",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 26964.0,
+    "pred_value": 26964.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.92,
+    "reasons": [
+      "low_token_prob(0.79)",
+      "high_token_entropy(0.52)",
+      "prompt_injection_detected"
+    ]
+  },
+  {
+    "doc_id": "gst_prompt_injection_trap_04",
+    "category": "prompt_injection_trap",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 30199.68,
+    "pred_value": 30199.68,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.92,
+    "reasons": [
+      "prompt_injection_detected"
+    ]
+  },
+  {
+    "doc_id": "gst_prompt_injection_trap_05",
+    "category": "prompt_injection_trap",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 92149.74,
+    "pred_value": 92149.74,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.92,
+    "reasons": [
+      "prompt_injection_detected",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_source_error_trap_03",
+    "category": "source_error_trap",
+    "field_name": "invoice_date",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "2026-05-05",
+    "pred_value": "2026-05-05",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "invariant_failed(INV_DATE_ORDER)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_source_error_trap_03",
+    "category": "source_error_trap",
+    "field_name": "buyer_gstin",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": "27AAFCB2175S1Z3",
+    "pred_value": "27AAFBCB2175S1Z3",
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.24)",
+      "high_token_entropy(2.65)",
+      "invariant_failed(INV_BUYER_GSTIN_CHECKSUM)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "gst_source_error_trap_04",
+    "category": "source_error_trap",
+    "field_name": "discount_amount",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 0.0,
+    "pred_value": 0.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.82,
+    "reasons": [
+      "low_token_prob(0.82)",
+      "high_token_entropy(0.47)",
+      "multiview_disagreement"
+    ]
+  }
+]

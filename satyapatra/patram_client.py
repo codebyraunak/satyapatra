@@ -236,6 +236,7 @@ class CachedTraceStore:
     def __init__(self, path: Optional[str | Path]) -> None:
         self.path = Path(path) if path else None
         self._records: Dict[str, Dict[str, Any]] = {}
+        self._meta_index: Dict[tuple, Dict[str, Any]] = {}
         if self.path and self.path.exists():
             with open(self.path, "r", encoding="utf-8") as f:
                 for line in f:
@@ -245,11 +246,12 @@ class CachedTraceStore:
                     rec = json.loads(line)
                     if "cache_key" in rec:
                         self._records[rec["cache_key"]] = rec
+                        meta = rec.get("meta") or {}
+                        if meta.get("doc_id") and meta.get("tag"):
+                            mkey = (meta["doc_id"], meta["tag"], meta.get("target_field"))
+                            self._meta_index[mkey] = rec
 
-    def get(self, key: str) -> Optional[PatramResponse]:
-        rec = self._records.get(key)
-        if not rec:
-            return None
+    def _deserialize(self, rec: Dict[str, Any], key: str) -> PatramResponse:
         parsed = rec.get("parsed_json") or extract_json_from_response(rec.get("raw_text", ""))
         fu = {
             k: TokenUncertainty(**v)
@@ -263,6 +265,17 @@ class CachedTraceStore:
             backend_name=rec.get("backend_name", "replay"),
             cache_key=key,
         )
+
+    def get(
+        self, key: str, context_meta: Optional[Dict[str, Any]] = None, tag: str = ""
+    ) -> Optional[PatramResponse]:
+        rec = self._records.get(key)
+        if rec is None and context_meta and context_meta.get("doc_id") and tag:
+            mkey = (context_meta["doc_id"], tag, context_meta.get("target_field"))
+            rec = self._meta_index.get(mkey)
+        if not rec:
+            return None
+        return self._deserialize(rec, key)
 
     def put(self, resp: PatramResponse, extra_meta: Optional[Dict[str, Any]] = None) -> None:
         if not self.path or not resp.cache_key:
@@ -522,10 +535,10 @@ class ReplayPatramBackend(BasePatramBackend):
         context_meta: Optional[Dict[str, Any]] = None,
     ) -> PatramResponse:
         key = compute_request_hash(image, prompt, tag)
-        cached = self.cache.get(key)
+        cached = self.cache.get(key, context_meta=context_meta, tag=tag)
         if cached is None:
             raise KeyError(
-                f"No cached Patram 1.5 response for key={key} (tag={tag}). "
+                f"No cached Patram 1.5 response for key={key} (tag={tag}, doc_id={(context_meta or {}).get('doc_id')}). "
                 f"Run with --mode live on GPU first to populate the trace cache."
             )
         return cached

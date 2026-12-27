@@ -1,0 +1,10 @@
+{
+  "target_alpha": 0.02,
+  "accept_risk_threshold": 0.65,
+  "reread_token_prob_threshold": 0.84,
+  "reread_entropy_threshold": 0.45,
+  "hard_block_on_high_invariant_fail": true,
+  "calibration_n": 14,
+  "calibration_empirical_ser": 0.4,
+  "calibration_coverage": 0.3571
+}

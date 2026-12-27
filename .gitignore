@@ -14,4 +14,5 @@ REPORT.md
 data/generated/
 results/live_cache/
 results/*_dryrun/
+results/*_replay/
 !results/sample_reports/.gitkeep

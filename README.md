@@ -47,6 +47,14 @@ Evaluated on live **`bharatgenai/Patram1.5-7B`** (`float16`, Kaggle `2× Tesla T
 
 *(On CORD v2, `M2` token log-probabilities cut Silent Error Rate by 60% (`25.93% -> 10.53%`), while `M3/M4` achieved the lowest AURC (`0.2426 -> 0.1718`); see the technical report for our analysis of small-sample conformal calibration (`n=14`) and arithmetic self-consistency hallucination on occluded receipt totals.)*
 
+### Live Result Plots (`bharatgenai/Patram1.5-7B`)
+
+![SatyaPatra GST Risk-Coverage Curve](results/gst_live/plots/risk_coverage_curve.png)
+
+![SatyaPatra GST 5-Stage Ablation](results/gst_live/plots/ablation_comparison.png)
+
+![SatyaPatra GST Per-Category Silent Errors](results/gst_live/plots/category_silent_errors.png)
+
 ## Benchmarks & Data Policy
 
 - **Synthetic Indian GST Suite (`SatyaPatra-GST-90`)**: 90 100% synthetic invoices with fictional entities and synthetic Mod-36 GSTINs (no real Aadhaar, PAN, bank, or medical data) across 7 categories: `clean_en`, `bilingual_hi_en`, `degraded_scan`, `missing_fields`, `source_error_trap`, `extreme_illegible`, and `prompt_injection_trap`.
