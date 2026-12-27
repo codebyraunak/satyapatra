@@ -307,12 +307,11 @@
         "failed_invariants": [],
         "passed_invariants": [
           "INV_LINE_ITEMS_MATH",
-          "INV_TAX_EQUATION",
-          "INV_WORDS_MATCH_TOTAL"
+          "INV_TAX_EQUATION"
         ],
         "reread_trace": null,
         "reasons": [
-          "invariant_verified(3)"
+          "invariant_verified(2)"
         ]
       }
     },
@@ -414,11 +413,10 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
-        "passed": true,
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
+        "passed": false,
         "severity": "high",
         "involved_fields": [
-          "grand_total",
           "amount_in_words"
         ],
         "expected": 63770.06,
@@ -851,7 +849,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -1713,7 +1711,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -2152,7 +2150,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -2589,7 +2587,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -3024,7 +3022,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -3471,7 +3469,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -3934,7 +3932,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -5151,7 +5149,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -5530,7 +5528,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -5910,7 +5908,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -6361,7 +6359,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -6819,7 +6817,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -7288,7 +7286,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -7762,7 +7760,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -8225,7 +8223,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [
@@ -8686,7 +8684,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": false,
         "severity": "high",
         "involved_fields": [
@@ -9125,7 +9123,7 @@
       },
       {
         "check_id": "INV_WORDS_MATCH_TOTAL",
-        "description": "Amount in Words matches numeric Grand Total",
+        "description": "Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
         "passed": true,
         "severity": "high",
         "involved_fields": [

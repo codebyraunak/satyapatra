@@ -236,7 +236,7 @@ class CachedTraceStore:
     def __init__(self, path: Optional[str | Path]) -> None:
         self.path = Path(path) if path else None
         self._records: Dict[str, Dict[str, Any]] = {}
-        self._meta_index: Dict[tuple, Dict[str, Any]] = {}
+        self._meta_index: Dict[tuple, List[Dict[str, Any]]] = {}
         if self.path and self.path.exists():
             with open(self.path, "r", encoding="utf-8") as f:
                 for line in f:
@@ -249,7 +249,7 @@ class CachedTraceStore:
                         meta = rec.get("meta") or {}
                         if meta.get("doc_id") and meta.get("tag"):
                             mkey = (meta["doc_id"], meta["tag"], meta.get("target_field"))
-                            self._meta_index[mkey] = rec
+                            self._meta_index.setdefault(mkey, []).append(rec)
 
     def _deserialize(self, rec: Dict[str, Any], key: str) -> PatramResponse:
         parsed = rec.get("parsed_json") or extract_json_from_response(rec.get("raw_text", ""))
@@ -272,7 +272,12 @@ class CachedTraceStore:
         rec = self._records.get(key)
         if rec is None and context_meta and context_meta.get("doc_id") and tag:
             mkey = (context_meta["doc_id"], tag, context_meta.get("target_field"))
-            rec = self._meta_index.get(mkey)
+            candidates = self._meta_index.get(mkey) or []
+            if candidates:
+                # When both un-remediated (M1, logged first) and remediated (M2-M4, logged second)
+                # traces exist for the same (doc_id, tag), pick the matching variant!
+                remediated = bool(context_meta.get("remediated", False))
+                rec = candidates[-1] if (remediated and len(candidates) > 1) else candidates[0]
         if not rec:
             return None
         return self._deserialize(rec, key)

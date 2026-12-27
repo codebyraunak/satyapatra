@@ -146,13 +146,13 @@ def main() -> None:
             ],
         )
         schema_type = st.selectbox("Document Schema", ["gst_invoice", "cord_receipt"])
-        cal_path = st.text_input("Calibration JSON (optional)", "results/gst90_live/conformal_calibration.json")
+        cal_path = st.text_input("Calibration JSON (optional)", "results/gst_live/conformal_calibration.json")
 
     if mode == "Inspect Recorded Evaluation Results":
         results_root = Path("results")
         summary_files = sorted(
             results_root.glob("**/metrics_summary.json"),
-            key=lambda p: (0 if "live" in p.parent.name else 1, p.parent.name),
+            key=lambda p: (0 if p.parent.name == "gst_live" else (1 if "live" in p.parent.name else 2), p.parent.name),
         ) if results_root.exists() else []
         if not summary_files:
             st.warning(

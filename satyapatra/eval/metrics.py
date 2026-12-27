@@ -158,7 +158,7 @@ def compute_risk_coverage_curve(
     counts = np.arange(1, n + 1, dtype=float)
     coverages = (counts / n).tolist()
     risks = (cum_err / counts).tolist()
-    _trapz = getattr(np, "trapezoid", np.trapz)
+    _trapz = np.trapezoid if hasattr(np, "trapezoid") else getattr(np, "trapz")
     aurc = float(_trapz(risks, coverages)) if n > 1 else float(risks[0])
     return coverages, risks, round(aurc, 5)
 

@@ -168,7 +168,11 @@ class SatyaPatraPipeline:
             prompt,
             max_new_tokens=560,
             tag=primary_tag,
-            context_meta={**(context_meta or {}), "doc_id": doc_id},
+            context_meta={
+                **(context_meta or {}),
+                "doc_id": doc_id,
+                "remediated": bool(self.config.use_quality_remediation and quality_report.remediation_applied),
+            },
         )
         patram_calls = 1
         total_model_ms = primary_resp.latency_ms

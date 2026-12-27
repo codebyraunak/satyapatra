@@ -258,14 +258,23 @@ def verify_gst_invariants(
         parsed_words_val = parse_indian_words_to_amount(str(words_raw))
         if parsed_words_val is not None:
             diff = abs(parsed_words_val - grand_total)
-            passed = diff <= math_tolerance
+            # Tight 10-paise tolerance catches paise-level misreads (e.g. .06 vs .56)
+            passed = diff <= 0.10
+            tax_eq_passed = any(r.check_id == "INV_TAX_EQUATION" and r.passed is True for r in results)
+            # If numeric grand_total is already proven exact by line items + tax equation,
+            # isolate blame on amount_in_words rather than blaming the proven numeric grand_total.
+            words_involved = (
+                ["amount_in_words"]
+                if (not passed and subtotal_proven and tax_eq_passed)
+                else ["grand_total", "amount_in_words"]
+            )
             results.append(
                 InvariantCheckResult(
                     check_id="INV_WORDS_MATCH_TOTAL",
-                    description="Amount in Words matches numeric Grand Total",
+                    description="Amount in Words matches numeric Grand Total (<= 0.10 INR tolerance)",
                     passed=passed,
                     severity="high",
-                    involved_fields=["grand_total", "amount_in_words"],
+                    involved_fields=words_involved,
                     expected=round(parsed_words_val, 2),
                     observed=round(grand_total, 2),
                     detail=f"words={parsed_words_val:.2f} vs numeric={grand_total:.2f}",
