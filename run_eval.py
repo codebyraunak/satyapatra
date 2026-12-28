@@ -122,6 +122,18 @@ def main() -> None:
     parser.add_argument("--data-dir", default="data/generated")
     parser.add_argument("--output-dir", default="results")
     parser.add_argument("--target-alpha", type=float, default=0.02, help="Conformal target Silent Error Rate")
+    parser.add_argument(
+        "--calibration-method",
+        choices=["clopper_pearson_ucb", "legacy_heuristic"],
+        default="clopper_pearson_ucb",
+        help="Calibration method: exact Clopper-Pearson + Holm-Bonferroni UCB (default) or legacy heuristic (for historical M0-M4 replay parity)",
+    )
+    parser.add_argument(
+        "--calibration-delta",
+        type=float,
+        default=0.10,
+        help="Failure probability delta for Clopper-Pearson UCB (default 0.10 = 90%% confidence)",
+    )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--regenerate-data", action="store_true")
     parser.add_argument(
@@ -140,6 +152,11 @@ def main() -> None:
         "--single-crop-reread",
         action="store_true",
         help="Use fast single zoomed-crop OCR 3.0 re-read (enabled automatically in replay mode)",
+    )
+    parser.add_argument(
+        "--include-v2",
+        action="store_true",
+        help="Include Phase 2 M4_improved_reread and Phase 3 M5_evidence_aware alongside M0-M4 baselines",
     )
     parser.add_argument("--max-docs", type=int, default=0, help="Optional cap for quick smoke tests (0=all)")
     args = parser.parse_args()
@@ -189,12 +206,28 @@ def main() -> None:
         if args.max_docs > 0:
             records = records[: args.max_docs]
 
+        modes_to_run = (
+            [
+                "M0_baseline",
+                "M1_native_abstention",
+                "M2_token_logprob",
+                "M3_invariants",
+                "M4_full_satyapatra",
+                "M4_improved_reread",
+                "M5_evidence_aware",
+            ]
+            if args.include_v2
+            else None
+        )
         report = run_benchmark_ablation(
             records=records,
             backend=backend,
             output_dir=sub_out,
             benchmark_name=bname,
             target_alpha=args.target_alpha,
+            modes=modes_to_run,
+            calibration_method=args.calibration_method,
+            calibration_delta=args.calibration_delta,
         )
         md_table = format_ablation_markdown_table(report)
         print("\n" + md_table + "\n")

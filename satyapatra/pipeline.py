@@ -22,6 +22,7 @@ from satyapatra.conformal import (
     compute_field_risk_score,
     decide_field_routing,
 )
+from satyapatra.evidence import classify_field_visual_evidence
 from satyapatra.invariants import verify_invariants
 from satyapatra.patram_client import (
     BasePatramBackend,
@@ -29,8 +30,18 @@ from satyapatra.patram_client import (
     normalize_field_value,
 )
 from satyapatra.prompts import get_primary_prompt
-from satyapatra.quality_gate import assess_image_quality, remediate_image
-from satyapatra.schemas import Decision, DocumentAudit, FieldAudit, TokenUncertainty
+from satyapatra.quality_gate import (
+    assess_field_region_evidence,
+    assess_image_quality,
+    remediate_image,
+)
+from satyapatra.schemas import (
+    Decision,
+    DocumentAudit,
+    FieldAudit,
+    TokenUncertainty,
+    VisualEvidenceStatus,
+)
 from satyapatra.selective_verifier import selective_reread_field
 
 GST_CORE_FIELDS = [
@@ -66,6 +77,8 @@ class PipelineConfig:
     use_invariants: bool = True
     use_selective_reread: bool = True
     use_two_view_reread: bool = True
+    use_improved_reread: bool = False
+    use_evidence_aware_gating: bool = False
     max_reread_fields_per_doc: int = 3
     conformal: Optional[ConformalConfig] = None
 
@@ -121,6 +134,33 @@ class PipelineConfig:
                 use_invariants=True,
                 use_selective_reread=True,
                 use_two_view_reread=True,
+                use_improved_reread=False,
+                conformal=conformal,
+            ),
+            "M4_improved_reread": cls(
+                mode_name="M4_improved_reread",
+                use_sandboxed_prompt=True,
+                use_native_abstention=True,
+                use_quality_remediation=True,
+                use_token_logprob_gate=True,
+                use_invariants=True,
+                use_selective_reread=True,
+                use_two_view_reread=True,
+                use_improved_reread=True,
+                use_evidence_aware_gating=False,
+                conformal=conformal,
+            ),
+            "M5_evidence_aware": cls(
+                mode_name="M5_evidence_aware",
+                use_sandboxed_prompt=True,
+                use_native_abstention=True,
+                use_quality_remediation=True,
+                use_token_logprob_gate=True,
+                use_invariants=True,
+                use_selective_reread=True,
+                use_two_view_reread=True,
+                use_improved_reread=True,
+                use_evidence_aware_gating=True,
                 conformal=conformal,
             ),
         }
@@ -244,6 +284,7 @@ class SatyaPatraPipeline:
                     candidates_ranked.append((priority, f, reasons_trig))
 
             candidates_ranked.sort(key=lambda x: x[0], reverse=True)
+            any_reread_changed = False
             for _, f, trig_reasons in candidates_ranked[: self.config.max_reread_fields_per_doc]:
                 trace, c_add, ms_add = selective_reread_field(
                     backend=self.backend,
@@ -255,11 +296,13 @@ class SatyaPatraPipeline:
                     schema_type=schema_type,
                     use_two_views=self.config.use_two_view_reread,
                     context_meta={**(context_meta or {}), "doc_id": doc_id},
+                    improved_mode=self.config.use_improved_reread,
                 )
                 patram_calls += c_add
                 total_model_ms += ms_add
                 reread_traces[f] = trace
                 if trace.self_corrected:
+                    any_reread_changed = True
                     working_extracted[f] = trace.resolved_value
                     if trace.resolved_value is None:
                         native_abstain_flags[f] = True
@@ -267,20 +310,24 @@ class SatyaPatraPipeline:
                         native_abstain_flags[f] = False
                         self_corrected_fields.append(f)
 
-            # Re-run deterministic invariants AFTER self-correction!
-            if self_corrected_fields and self.config.use_invariants:
+            # Re-run deterministic invariants AFTER self-correction (including abstention recovery)!
+            if any_reread_changed and self.config.use_invariants:
                 # Preserve prompt-injection alert even if grand_total was recovered
                 invariants = verify_invariants(
                     working_extracted, schema_type=schema_type, raw_response=primary_resp.raw_text
                 )
                 failed_by_field, passed_by_field = _field_inv_map(invariants)
 
-        # Layer 4: Calibrated Split-Conformal Risk Scoring & 3-State Routing
+        # Layer 4: Evidence-Aware Risk Scoring & 3-State Routing
         enable_gating = (
             self.config.use_token_logprob_gate
             or self.config.use_invariants
             or self.config.use_selective_reread
         )
+        # Cache local visual region assessments per normalized region box (fast: <= 3 bands per doc!)
+        region_ev_cache: Dict[tuple, Dict[str, Any]] = {}
+        from satyapatra.quality_gate import get_field_region_box
+
         field_audits: Dict[str, FieldAudit] = {}
         for f in fields:
             unc = primary_resp.field_uncertainties.get(f, TokenUncertainty())
@@ -289,8 +336,24 @@ class SatyaPatraPipeline:
             f_passes = list(passed_by_field.get(f, []))
             trace = reread_traces.get(f)
 
-            # If injection was detected AND field was cleanly recovered + passed math invariant,
-            # still keep an audit trace note, while letting math-verified fields be inspected clearly.
+            box_key = get_field_region_box(f, schema_type=schema_type)
+            if box_key not in region_ev_cache:
+                region_ev_cache[box_key] = assess_field_region_evidence(
+                    pil_img, f, schema_type=schema_type
+                )
+            ev_status, ev_note = classify_field_visual_evidence(
+                field_name=f,
+                value=val,
+                extracted=working_extracted,
+                token_unc=unc,
+                quality_report=quality_report,
+                region_evidence=region_ev_cache[box_key],
+                passed_invariants=f_passes,
+                failed_invariants=f_fails,
+                reread_trace=trace,
+                schema_type=schema_type,
+            )
+
             risk, reasons = compute_field_risk_score(
                 token_unc=unc,
                 quality_report=quality_report,
@@ -301,6 +364,8 @@ class SatyaPatraPipeline:
                 use_invariants=self.config.use_invariants,
                 use_quality=self.config.use_quality_remediation,
                 use_reread=self.config.use_selective_reread,
+                evidence_status=ev_status,
+                evidence_aware=self.config.use_evidence_aware_gating,
             )
             decision = decide_field_routing(
                 value=val,
@@ -311,6 +376,8 @@ class SatyaPatraPipeline:
                 config=self.conformal,
                 enable_abstention=self.config.use_native_abstention,
                 enable_gating=enable_gating,
+                evidence_status=ev_status,
+                evidence_aware=self.config.use_evidence_aware_gating,
             )
             field_audits[f] = FieldAudit(
                 field_name=f,
@@ -324,6 +391,8 @@ class SatyaPatraPipeline:
                 failed_invariants=f_fails,
                 passed_invariants=f_passes,
                 reread_trace=trace,
+                evidence_status=ev_status,
+                evidence_note=ev_note,
                 reasons=reasons,
             )
 

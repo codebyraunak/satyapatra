@@ -9,10 +9,11 @@ venv/
 *.hf_token
 *.zip
 *.pdf
-DEMO_SCRIPT.md
-REPORT.md
+!SatyaPatra_Track3_Report.pdf
 data/generated/
 results/live_cache/
 results/*_dryrun/
 results/*_replay/
+results/phase1_eval/
+results/phase2_comparison/
 !results/sample_reports/.gitkeep

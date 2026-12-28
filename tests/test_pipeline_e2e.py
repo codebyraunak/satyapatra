@@ -28,16 +28,20 @@ def test_token_to_field_logprob_mapper():
 
 
 def test_conformal_threshold_controls_risk():
+    # Sufficient sample size for exact Clopper-Pearson + Holm-Bonferroni at alpha=0.02, delta=0.10
     calib = [
-        {"risk_score": 0.05 + 0.01 * (i % 5), "is_error": False, "is_abstained": False}
-        for i in range(60)
+        {"doc_id": f"d{i // 10}", "risk_score": 0.05 + 0.01 * (i % 5), "is_error": False, "is_abstained": False}
+        for i in range(240)
     ] + [
-        {"risk_score": 0.65 + 0.05 * (i % 4), "is_error": True, "is_abstained": False}
+        {"doc_id": f"e{i // 5}", "risk_score": 0.65 + 0.05 * (i % 4), "is_error": True, "is_abstained": False}
         for i in range(20)
     ]
-    cfg = fit_conformal_threshold(calib, target_alpha=0.02)
+    cfg = fit_conformal_threshold(calib, target_alpha=0.02, delta=0.10)
+    assert cfg.calibration_status == "CALIBRATED"
+    assert cfg.target_met is True
     assert cfg.accept_risk_threshold < 0.65
     assert cfg.calibration_empirical_ser <= 0.02
+    assert cfg.calibration_ucb_ser <= 0.02
 
 
 def test_end_to_end_benchmark_and_ablation(tmp_path: Path):
@@ -65,18 +69,37 @@ def test_end_to_end_benchmark_and_ablation(tmp_path: Path):
     }
 
     backend = SimulatedPatramBackend(seed=42)
+    # 1. With tiny calibration split (~60 fields) at strict alpha=0.02, exact Clopper-Pearson MUST
+    #    refuse unsafe auto-accept (fail-closed) rather than silently violating target_alpha!
+    report_strict = run_benchmark_ablation(
+        records=records,
+        backend=backend,
+        output_dir=out_dir / "strict_small_n",
+        benchmark_name="CI-DryRun-GST-Mini-Strict",
+        target_alpha=0.02,
+        calibration_method="clopper_pearson_ucb",
+        quiet=True,
+    )
+    assert report_strict["split_disjoint_verified"] is True
+    m4_strict = report_strict["ablations"]["M4_full_satyapatra"]
+    assert m4_strict["calibration_status"] == "INSUFFICIENT_DATA"
+    assert m4_strict["calibration_target_met"] is False
+    assert m4_strict["calibrated_tau"] == -1.0
+    assert m4_strict["silent_error_rate"] == 0.0
+
+    # 2. Preserved historical legacy-heuristic pipeline verification end-to-end
     report = run_benchmark_ablation(
         records=records,
         backend=backend,
         output_dir=out_dir,
         benchmark_name="CI-DryRun-GST-Mini",
         target_alpha=0.02,
+        calibration_method="legacy_heuristic",
         quiet=True,
     )
     m0 = report["ablations"]["M0_baseline"]
     m4 = report["ablations"]["M4_full_satyapatra"]
 
-    # Core Track 3 property: Full SatyaPatra must dramatically slash Silent Error Rate vs raw baseline!
     assert m4["silent_error_rate"] < m0["silent_error_rate"]
     assert m4["silent_error_rate"] <= 0.03
     assert m4["answerable_coverage"] >= 0.85

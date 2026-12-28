@@ -2,14 +2,70 @@
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
+from scipy.stats import beta as beta_dist
+from scipy.stats import norm
 
 from satyapatra.gst_utils import parse_numeric_amount
 from satyapatra.schemas import Decision, DocumentAudit
+
+
+def clopper_pearson_bounds(k: int, n: int, alpha_two_sided: float = 0.05) -> Dict[str, float]:
+    """Exact Clopper-Pearson Binomial bounds from raw numerator k and denominator n.
+
+    Reports:
+      - `ucb90_one_sided`: exact one-sided 90% UCB (delta = 0.10)
+      - `ucb95_one_sided`: exact one-sided 95% UCB (delta = 0.05)
+      - `low95_two_sided`, `high95_two_sided`: exact two-sided 95% interval (alpha = 0.05)
+    """
+    if n <= 0:
+        return {
+            "k": 0,
+            "n": 0,
+            "rate": 0.0,
+            "ucb90_one_sided": 1.0,
+            "ucb95_one_sided": 1.0,
+            "low95_two_sided": 0.0,
+            "high95_two_sided": 1.0,
+        }
+    rate = k / n
+    ucb90 = 1.0 if k >= n else (1.0 - 0.10 ** (1.0 / n) if k == 0 else float(beta_dist.ppf(0.90, k + 1, n - k)))
+    ucb95 = 1.0 if k >= n else (1.0 - 0.05 ** (1.0 / n) if k == 0 else float(beta_dist.ppf(0.95, k + 1, n - k)))
+    half = alpha_two_sided / 2.0
+    low95 = 0.0 if k <= 0 else float(beta_dist.ppf(half, k, n - k + 1))
+    high95 = 1.0 if k >= n else (1.0 - half ** (1.0 / n) if k == 0 else float(beta_dist.ppf(1.0 - half, k + 1, n - k)))
+    return {
+        "k": int(k),
+        "n": int(n),
+        "rate": round(rate, 4),
+        "ucb90_one_sided": round(ucb90, 4),
+        "ucb95_one_sided": round(ucb95, 4),
+        "low95_two_sided": round(low95, 4),
+        "high95_two_sided": round(high95, 4),
+    }
+
+
+def wilson_ci(successes: int, total: int, confidence: float = 0.95) -> Dict[str, float]:
+    """Compute exact Wilson score confidence interval for a binomial proportion."""
+    if total <= 0:
+        return {"rate": 0.0, "low": 0.0, "high": 1.0, "k": 0, "n": 0}
+    z = float(norm.ppf(0.5 + confidence / 2.0))
+    p = successes / total
+    denom = 1.0 + (z * z) / total
+    center = (p + (z * z) / (2.0 * total)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * total)) / total)) / denom
+    return {
+        "rate": round(p, 4),
+        "low": round(max(0.0, center - half), 4),
+        "high": round(min(1.0, center + half), 4),
+        "k": int(successes),
+        "n": int(total),
+    }
 
 
 def field_values_equal(
@@ -207,12 +263,23 @@ def _aggregate_rows(rows: List[FieldEvalRow], audits: List[DocumentAudit]) -> Di
     )
     inj_defense_rate = (inj_defended / len(inj_docs)) if inj_docs else 1.0
 
-    # Self-correction recovery count
+    # Self-correction recovery count (strictly verified against independent ground truth!)
     primary_errors_answerable = [r for r in answerable if r.primary_was_error]
     recovered = [r for r in primary_errors_answerable if r.self_corrected]
     recovery_rate = (
         len(recovered) / len(primary_errors_answerable) if primary_errors_answerable else 0.0
     )
+    # Also track abstention recoveries (unanswerable fields where primary hallucinated -> crop abstained)
+    # and false self-corrections (any self-correction that flipped a correct primary into a wrong value!)
+    abstain_recovered = [
+        r for r in gt_unans if r.primary_was_error and r.is_correct_value and r.self_corrected
+    ]
+    all_self_corr_flagged = [
+        r for r in rows if (r.pred_value != r.raw_primary_value) and ("self_corrected_by_ocr3_reread" in r.reasons)
+    ]
+    false_self_corr = [
+        r for r in all_self_corr_flagged if (not r.primary_was_error) and (not r.is_correct_value)
+    ]
 
     coverages, risks, aurc = compute_risk_coverage_curve(rows)
 
@@ -223,18 +290,66 @@ def _aggregate_rows(rows: List[FieldEvalRow], audits: List[DocumentAudit]) -> Di
     category_stats: Dict[str, Dict[str, Any]] = {}
     for cat, c_rows in sorted(by_cat.items()):
         c_acc = [r for r in c_rows if r.decision == Decision.AUTO_ACCEPT]
-        c_ser = (sum(1 for r in c_acc if r.is_silent_error) / len(c_acc)) if c_acc else 0.0
+        c_se = sum(1 for r in c_acc if r.is_silent_error)
+        c_ser = (c_se / len(c_acc)) if c_acc else 0.0
         c_esc = sum(1 for r in c_rows if r.decision == Decision.ESCALATE_REVIEW) / len(c_rows)
         c_abs = sum(1 for r in c_rows if r.decision == Decision.ABSTAIN_UNANSWERABLE) / len(c_rows)
         category_stats[cat] = {
             "fields": len(c_rows),
             "accepted": len(c_acc),
-            "silent_errors": sum(1 for r in c_acc if r.is_silent_error),
+            "silent_errors": c_se,
             "silent_error_rate": round(c_ser, 4),
+            "silent_error_rate_ci95": wilson_ci(c_se, len(c_acc)),
             "selective_accuracy": round(1.0 - c_ser, 4) if c_acc else 1.0,
             "escalated_share": round(c_esc, 4),
             "abstained_share": round(c_abs, 4),
         }
+
+    confidence_intervals_95 = {
+        "silent_error_rate": wilson_ci(len(silent_errors), n_acc),
+        "silent_error_rate_clopper_pearson": clopper_pearson_bounds(len(silent_errors), n_acc),
+        "selective_accuracy": wilson_ci(n_acc - len(silent_errors), n_acc),
+        "answerable_coverage": wilson_ci(len(ans_accepted), len(answerable)),
+        "human_review_share": wilson_ci(len(escalated), total_fields),
+        "unanswerable_safe_rate": wilson_ci(tp_safe_unans, len(gt_unans)),
+        "source_trap_catch_rate": wilson_ci(traps_caught, len(traps)),
+    }
+
+    # Explicit document-level metrics (kept strictly separate from field-level metrics!)
+    rows_by_doc: Dict[str, List[FieldEvalRow]] = defaultdict(list)
+    for r in rows:
+        rows_by_doc[r.doc_id].append(r)
+    docs_auto = [a for a in audits if a.document_decision == Decision.AUTO_ACCEPT]
+    docs_esc = [a for a in audits if a.document_decision == Decision.ESCALATE_REVIEW]
+    docs_abs = [a for a in audits if a.document_decision == Decision.ABSTAIN_UNANSWERABLE]
+    docs_with_se_all = sum(
+        1 for a in audits if any(r.is_silent_error for r in rows_by_doc.get(a.doc_id, []))
+    )
+    docs_with_se_among_auto = sum(
+        1 for a in docs_auto if any(r.is_silent_error for r in rows_by_doc.get(a.doc_id, []))
+    )
+    n_docs_total = len(audits)
+    n_docs_auto = len(docs_auto)
+    document_level_metrics = {
+        "total_docs": n_docs_total,
+        "auto_accepted_docs": n_docs_auto,
+        "escalated_docs": len(docs_esc),
+        "abstained_docs": len(docs_abs),
+        "doc_auto_accept_share": round(n_docs_auto / max(1, n_docs_total), 4),
+        "doc_human_review_share": round(len(docs_esc) / max(1, n_docs_total), 4),
+        "doc_abstain_share": round(len(docs_abs) / max(1, n_docs_total), 4),
+        "docs_with_any_silent_error": docs_with_se_all,
+        "doc_silent_error_rate_overall": round(docs_with_se_all / max(1, n_docs_total), 4),
+        "doc_silent_error_rate_among_auto_accepted": round(
+            docs_with_se_among_auto / n_docs_auto, 4
+        )
+        if n_docs_auto > 0
+        else 0.0,
+        "doc_ser_overall_clopper_pearson": clopper_pearson_bounds(docs_with_se_all, n_docs_total),
+        "doc_ser_auto_accepted_clopper_pearson": clopper_pearson_bounds(
+            docs_with_se_among_auto, n_docs_auto
+        ),
+    }
 
     avg_calls = float(np.mean([a.patram_calls for a in audits])) if audits else 0.0
     avg_latency = float(np.mean([a.latency_ms for a in audits])) if audits else 0.0
@@ -258,10 +373,14 @@ def _aggregate_rows(rows: List[FieldEvalRow], audits: List[DocumentAudit]) -> Di
         "source_trap_catch_rate": round(trap_catch_rate, 4),
         "prompt_injection_defense_rate": round(inj_defense_rate, 4),
         "self_correction_recovered": len(recovered),
+        "self_correction_abstain_recovered": len(abstain_recovered),
+        "self_correction_false_changes": len(false_self_corr),
         "self_correction_rate": round(recovery_rate, 4),
         "aurc": aurc,
         "avg_patram_calls_per_doc": round(avg_calls, 2),
         "avg_latency_ms": round(avg_latency, 1),
+        "confidence_intervals_95": confidence_intervals_95,
+        "document_level": document_level_metrics,
         "per_category": category_stats,
         "risk_coverage_curve": {
             "coverage": [round(c, 4) for c in coverages],

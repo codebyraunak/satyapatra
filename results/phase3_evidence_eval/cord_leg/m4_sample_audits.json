@@ -1,0 +1,3217 @@
+[
+  {
+    "doc_id": "cord_clean_03_idx91",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.8614,
+    "quality_report": {
+      "width": 228,
+      "height": 336,
+      "blur_score": 209.16,
+      "contrast_std": 23.78,
+      "mean_brightness": 126.6,
+      "estimated_skew_deg": 0.0,
+      "dark_occlusion_ratio": 0.0058,
+      "quality_score": 0.8174,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "LOW_RESOLUTION"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 21.0,
+      "tax_amount": 0.0,
+      "grand_total": 21.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 21.0,
+        "raw_primary_value": 21.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.8614,
+        "confidence": 0.1386,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.40731,
+          "mean_token_prob": 0.61663,
+          "mean_logprob": -0.51746,
+          "max_token_entropy": 2.24892,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": {
+          "field_name": "subtotal",
+          "trigger_reasons": [
+            "invariant_fail:CORD_LINE_SUM_CHECK",
+            "low_token_prob:0.41",
+            "high_entropy:2.25"
+          ],
+          "primary_value": 21.0,
+          "prompt_reread_value": 21000.0,
+          "enhanced_view_value": 21000.0,
+          "reread_confidence": 0.5135,
+          "views_agree": true,
+          "self_corrected": false,
+          "resolved_value": 21.0,
+          "resolution_note": "All views confirmed primary reading"
+        },
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals grand_total, but direct token certainty is low (min_tok_p=0.41, max_ent=2.25).",
+        "reasons": [
+          "low_token_prob(0.41)",
+          "high_token_entropy(2.25)",
+          "invariant_failed(CORD_LINE_SUM_CHECK)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 0.0,
+        "raw_primary_value": 0.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.6914,
+        "confidence": 0.3086,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.41569,
+          "mean_token_prob": 0.60546,
+          "mean_logprob": -0.54632,
+          "max_token_entropy": 1.86652,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": null,
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals grand_total - subtotal, but direct token certainty is low (min_tok_p=0.42, max_ent=1.87).",
+        "reasons": [
+          "low_token_prob(0.42)",
+          "high_token_entropy(1.87)",
+          "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 21.0,
+        "raw_primary_value": 21.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.8614,
+        "confidence": 0.1386,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.53249,
+          "mean_token_prob": 0.84387,
+          "mean_logprob": -0.21035,
+          "max_token_entropy": 1.02396,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": {
+          "field_name": "grand_total",
+          "trigger_reasons": [
+            "invariant_fail:CORD_LINE_SUM_CHECK",
+            "low_token_prob:0.53",
+            "high_entropy:1.02"
+          ],
+          "primary_value": 21.0,
+          "prompt_reread_value": 21000.0,
+          "enhanced_view_value": 21000.0,
+          "reread_confidence": 0.3888,
+          "views_agree": true,
+          "self_corrected": false,
+          "resolved_value": 21.0,
+          "resolution_note": "All views confirmed primary reading"
+        },
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals (subtotal - discount + tax), but direct token certainty is low (min_tok_p=0.53, max_ent=1.02).",
+        "reasons": [
+          "low_token_prob(0.53)",
+          "high_token_entropy(1.02)",
+          "invariant_failed(CORD_LINE_SUM_CHECK)",
+          "evidence_inferred_from_other_fields"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 21.0,
+        "detail": "grand_total=21.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 21.0,
+        "observed": 21.0,
+        "detail": "expected=21.00 (or tax-incl 21.00) vs grand_total=21.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": false,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 33.0,
+        "observed": 21.0,
+        "detail": "sum(items)=33.00 vs anchor=21.00"
+      }
+    ],
+    "patram_calls": 3,
+    "latency_ms": 24422.2,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+      "evidence_inferred_from_other_fields",
+      "high_token_entropy(1.02)",
+      "high_token_entropy(1.87)",
+      "high_token_entropy(2.25)",
+      "invariant_failed(CORD_LINE_SUM_CHECK)",
+      "low_token_prob(0.41)",
+      "low_token_prob(0.42)",
+      "low_token_prob(0.53)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 21.000,\n  \"tax_amount\": 0.000,\n  \"service_charge\": 0.000,\n  \"discount_amount\": 0.000,\n  \"grand_total\": 21.000,\n  \"line_items\": [\n    {\n      \"description\": \"BAKSO BNGKS\",\n      \"quantity\": 1,\n      \"unit_price\": 15.000,\n      \"line_total\": 15.000\n    },\n    {\n      \"description\": \"GORENGAN\",\n      \"quantity\": 6,\n      \"unit_price\": 3.000,\n      \"line_total\": 18.000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_clean_04_idx65",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.5832,
+    "quality_report": {
+      "width": 960,
+      "height": 1706,
+      "blur_score": 60.55,
+      "contrast_std": 29.7,
+      "mean_brightness": 154.34,
+      "estimated_skew_deg": -0.57,
+      "dark_occlusion_ratio": 0.0,
+      "quality_score": 0.6282,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "clahe_lighting_norm",
+        "unsharp_mask"
+      ],
+      "flags": [
+        "MODERATE_BLUR"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 13000.0,
+      "tax_amount": null,
+      "grand_total": 13000.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 13000.0,
+        "raw_primary_value": 13000.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.2954,
+        "confidence": 0.7046,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.81661,
+          "mean_token_prob": 0.90777,
+          "mean_logprob": -0.10183,
+          "max_token_entropy": 0.52985,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "PARTIAL_VISIBLE",
+        "evidence_note": "Moderate visual degradation/uncertainty (min_tok_p=0.82, max_ent=0.53).",
+        "reasons": [
+          "low_token_prob(0.82)",
+          "high_token_entropy(0.53)",
+          "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+          "moderate_scan_degradation(Q=0.63)"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": null,
+        "raw_primary_value": null,
+        "decision": "ABSTAIN_UNANSWERABLE",
+        "risk_score": 0.5832,
+        "confidence": 0.4168,
+        "native_abstained": true,
+        "token_uncertainty": {
+          "min_token_prob": 0.84436,
+          "mean_token_prob": 0.94803,
+          "mean_logprob": -0.05649,
+          "max_token_entropy": 0.48257,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": {
+          "field_name": "tax_amount",
+          "trigger_reasons": [
+            "high_entropy:0.48"
+          ],
+          "primary_value": null,
+          "prompt_reread_value": null,
+          "enhanced_view_value": null,
+          "reread_confidence": 0.85,
+          "views_agree": true,
+          "self_corrected": false,
+          "resolved_value": null,
+          "resolution_note": "Confirmed abstention on unreadable/missing field"
+        },
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Model abstained (field missing or unreadable).",
+        "reasons": [
+          "low_token_prob(0.84)",
+          "high_token_entropy(0.48)",
+          "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+          "evidence_unreadable_region",
+          "moderate_scan_degradation(Q=0.63)",
+          "multiview_confirmed"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 13000.0,
+        "raw_primary_value": 13000.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.0876,
+        "confidence": 0.9124,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.99971,
+          "mean_token_prob": 0.99983,
+          "mean_logprob": -0.00017,
+          "max_token_entropy": 0.00322,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=1.00, max_ent=0.00, clean local region).",
+        "reasons": [
+          "invariant_verified(3)",
+          "moderate_scan_degradation(Q=0.63)"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 13000.0,
+        "detail": "grand_total=13000.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 13000.0,
+        "observed": 13000.0,
+        "detail": "expected=13000.00 (or tax-incl 13000.00) vs grand_total=13000.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 13000.0,
+        "observed": 13000.0,
+        "detail": "sum(items)=13000.00 vs anchor=13000.00"
+      }
+    ],
+    "patram_calls": 2,
+    "latency_ms": 61388.71,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+      "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+      "evidence_unreadable_region",
+      "high_token_entropy(0.48)",
+      "high_token_entropy(0.53)",
+      "low_token_prob(0.82)",
+      "low_token_prob(0.84)",
+      "moderate_scan_degradation(Q=0.63)",
+      "multiview_confirmed"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 13000,\n  \"tax_amount\": \"UNREADABLE\",\n  \"service_charge\": \"UNREADABLE\",\n  \"discount_amount\": \"UNREADABLE\",\n  \"grand_total\": 13000,\n  \"line_items\": [\n    {\n      \"description\": \"Subur Polos + Telur\",\n      \"quantity\": \"UNREADABLE\",\n      \"unit_price\": \"UNREADABLE\",\n      \"line_total\": 13000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_clean_05_idx50",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.215,
+    "quality_report": {
+      "width": 864,
+      "height": 1296,
+      "blur_score": 62.91,
+      "contrast_std": 22.04,
+      "mean_brightness": 190.08,
+      "estimated_skew_deg": -0.93,
+      "dark_occlusion_ratio": 0.0,
+      "quality_score": 0.5969,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "clahe_lighting_norm",
+        "unsharp_mask"
+      ],
+      "flags": [
+        "MODERATE_BLUR"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 17727.0,
+      "tax_amount": 1773.0,
+      "grand_total": 19500.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 17727.0,
+        "raw_primary_value": 17727.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.1519,
+        "confidence": 0.8481,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.98553,
+          "mean_token_prob": 0.99238,
+          "mean_logprob": -0.00768,
+          "max_token_entropy": 0.10179,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "PARTIAL_VISIBLE",
+        "evidence_note": "Moderate visual degradation/uncertainty (scan_Q=0.60).",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+          "moderate_scan_degradation(Q=0.60)"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 1773.0,
+        "raw_primary_value": 1773.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.1446,
+        "confidence": 0.8554,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.99007,
+          "mean_token_prob": 0.9913,
+          "mean_logprob": -0.00873,
+          "max_token_entropy": 0.07007,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": null,
+        "evidence_status": "PARTIAL_VISIBLE",
+        "evidence_note": "Moderate visual degradation/uncertainty (scan_Q=0.60).",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+          "moderate_scan_degradation(Q=0.60)"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 19500.0,
+        "raw_primary_value": 19500.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.215,
+        "confidence": 0.785,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.94195,
+          "mean_token_prob": 0.96984,
+          "mean_logprob": -0.03104,
+          "max_token_entropy": 0.36133,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "PARTIAL_VISIBLE",
+        "evidence_note": "Moderate visual degradation/uncertainty (scan_Q=0.60).",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+          "moderate_scan_degradation(Q=0.60)"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 19500.0,
+        "detail": "grand_total=19500.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 19500.0,
+        "observed": 19500.0,
+        "detail": "expected=19500.00 (or tax-incl 17727.00) vs grand_total=19500.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 17727.0,
+        "observed": 17727.0,
+        "detail": "sum(items)=17727.00 vs anchor=17727.00"
+      }
+    ],
+    "patram_calls": 1,
+    "latency_ms": 28220.84,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+      "moderate_scan_degradation(Q=0.60)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 17727,\n  \"tax_amount\": 1773,\n  \"service_charge\": 0,\n  \"discount_amount\": 0,\n  \"grand_total\": 19500,\n  \"line_items\": [\n    {\n      \"description\": \"SpurPrice Cadbury\",\n      \"quantity\": 1,\n      \"unit_price\": 17727,\n      \"line_total\": 17727\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_clean_06_idx1",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.8698,
+    "quality_report": {
+      "width": 960,
+      "height": 1280,
+      "blur_score": 18.19,
+      "contrast_std": 70.28,
+      "mean_brightness": 134.17,
+      "estimated_skew_deg": -3.97,
+      "dark_occlusion_ratio": 0.1366,
+      "quality_score": 0.5934,
+      "is_severely_degraded": true,
+      "remediation_applied": [
+        "auto_deskew(-4.0deg)",
+        "clahe_lighting_norm",
+        "unsharp_mask"
+      ],
+      "flags": [
+        "SEVERE_BLUR",
+        "SKEWED(-4.0deg)"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 91000.0,
+      "tax_amount": 27500.0,
+      "grand_total": 91000.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 91000.0,
+        "raw_primary_value": 91000.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.8698,
+        "confidence": 0.1302,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.36379,
+          "mean_token_prob": 0.67991,
+          "mean_logprob": -0.50758,
+          "max_token_entropy": 1.63877,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Local region unreadable (local_dark_ink_blot, local_blur(24.7); min_tok_p=0.36).",
+        "reasons": [
+          "low_token_prob(0.36)",
+          "high_token_entropy(1.64)",
+          "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+          "evidence_unreadable_region",
+          "severe_scan_degradation(Q=0.59)"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 27500.0,
+        "raw_primary_value": 27500.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.8698,
+        "confidence": 0.1302,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.46888,
+          "mean_token_prob": 0.73343,
+          "mean_logprob": -0.37971,
+          "max_token_entropy": 1.51111,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": null,
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Local region unreadable (local_dark_ink_blot, local_blur(24.7); min_tok_p=0.47).",
+        "reasons": [
+          "low_token_prob(0.47)",
+          "high_token_entropy(1.51)",
+          "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+          "evidence_unreadable_region",
+          "severe_scan_degradation(Q=0.59)"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 91000.0,
+        "raw_primary_value": 91000.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.8298,
+        "confidence": 0.1702,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.99496,
+          "mean_token_prob": 0.99745,
+          "mean_logprob": -0.00256,
+          "max_token_entropy": 0.04167,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "ARITHMETIC_ONLY_UNVERIFIED",
+        "evidence_note": "Arithmetic checks pass, but local visual occlusion detected (local_dark_ink_blot, local_blur(24.7)); mathematical consistency cannot verify an occluded value.",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+          "evidence_arithmetic_only_unverified",
+          "severe_scan_degradation(Q=0.59)"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 91000.0,
+        "detail": "grand_total=91000.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 90000.0,
+        "observed": 91000.0,
+        "detail": "expected=90000.00 (or tax-incl 91000.00) vs grand_total=91000.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 91000.0,
+        "observed": 91000.0,
+        "detail": "sum(items)=91000.00 vs anchor=91000.00"
+      }
+    ],
+    "patram_calls": 1,
+    "latency_ms": 43298.64,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+      "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+      "evidence_arithmetic_only_unverified",
+      "evidence_unreadable_region",
+      "high_token_entropy(1.51)",
+      "high_token_entropy(1.64)",
+      "low_token_prob(0.36)",
+      "low_token_prob(0.47)",
+      "severe_scan_degradation(Q=0.59)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 91000,\n  \"tax_amount\": 27500,\n  \"service_charge\": 17500,\n  \"discount_amount\": 46000,\n  \"grand_total\": 91000,\n  \"line_items\": [\n    {\n      \"description\": \"J.STB PROMO\",\n      \"quantity\": 1,\n      \"unit_price\": 17500,\n      \"line_total\": 17500\n    },\n    {\n      \"description\": \"Y.B.BAT\",\n      \"quantity\": 1,\n      \"unit_price\": 46000,\n      \"line_total\": 46000\n    },\n    {\n      \"description\": \"Y.BASO PROM\",\n      \"quantity\": 1,\n      \"unit_price\": 27500,\n      \"line_total\": 27500\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_clean_07_idx70",
+    "schema_type": "cord_receipt",
+    "document_decision": "AUTO_ACCEPT",
+    "document_risk_score": 0.0603,
+    "quality_report": {
+      "width": 1108,
+      "height": 1478,
+      "blur_score": 101.77,
+      "contrast_std": 29.11,
+      "mean_brightness": 153.33,
+      "estimated_skew_deg": 0.0,
+      "dark_occlusion_ratio": 0.0,
+      "quality_score": 0.7063,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "clahe_lighting_norm",
+        "unsharp_mask"
+      ],
+      "flags": [
+        "MODERATE_BLUR"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 1343000.0,
+      "tax_amount": 142358.0,
+      "grand_total": 1565938.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 1343000.0,
+        "raw_primary_value": 1343000.0,
+        "decision": "AUTO_ACCEPT",
+        "risk_score": 0.0603,
+        "confidence": 0.9397,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.9919,
+          "mean_token_prob": 0.99494,
+          "mean_logprob": -0.00507,
+          "max_token_entropy": 0.05862,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=0.99, max_ent=0.06, clean local region).",
+        "reasons": [
+          "invariant_verified(2)"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 142358.0,
+        "raw_primary_value": 142358.0,
+        "decision": "AUTO_ACCEPT",
+        "risk_score": 0.0603,
+        "confidence": 0.9397,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.94916,
+          "mean_token_prob": 0.96931,
+          "mean_logprob": -0.03139,
+          "max_token_entropy": 0.22033,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=0.95, max_ent=0.22, clean local region).",
+        "reasons": [
+          "invariant_verified(1)"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 1565938.0,
+        "raw_primary_value": 1565938.0,
+        "decision": "AUTO_ACCEPT",
+        "risk_score": 0.0603,
+        "confidence": 0.9397,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.99471,
+          "mean_token_prob": 0.99752,
+          "mean_logprob": -0.00248,
+          "max_token_entropy": 0.046,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=0.99, max_ent=0.05, clean local region).",
+        "reasons": [
+          "invariant_verified(3)"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 1565938.0,
+        "detail": "grand_total=1565938.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 1565938.0,
+        "observed": 1565938.0,
+        "detail": "expected=1565938.00 (or tax-incl 1343000.00) vs grand_total=1565938.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 1343000.0,
+        "observed": 1343000.0,
+        "detail": "sum(items)=1343000.00 vs anchor=1343000.00"
+      }
+    ],
+    "patram_calls": 1,
+    "latency_ms": 75659.78,
+    "self_corrected_fields": [],
+    "summary_reasons": [],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 1343000,\n  \"tax_amount\": 142358,\n  \"service_charge\": 80580,\n  \"discount_amount\": \"UNREADABLE\",\n  \"grand_total\": 1565938,\n  \"line_items\": [\n    {\n      \"description\": \"UDANG RE\",\n      \"quantity\": 2,\n      \"unit_price\": 216000,\n      \"line_total\": 432000\n    },\n    {\n      \"description\": \"AYM GR JUN NJAN\",\n      \"quantity\": 1,\n      \"unit_price\": 108000,\n      \"line_total\": 108000\n    },\n    {\n      \"description\": \"SAPO TH SEAFOOD\",\n      \"quantity\": 1,\n      \"unit_price\": 172000,\n      \"line_total\": 172000\n    },\n    {\n      \"description\": \"POCAI 3\",\n      \"quantity\": 2,\n      \"unit_price\": 111000,\n      \"line_total\": 222000\n    },\n    {\n      \"description\": \"GURAME FILLET M\",\n      \"quantity\": 1,\n      \"unit_price\": 163000,\n      \"line_total\": 163000\n    },\n    {\n      \"description\": \"BIHUN GORENG JJ\",\n      \"quantity\": 1,\n      \"unit_price\": 116000,\n      \"line_total\": 116000\n    },\n    {\n      \"description\": \"ICED TEA\",\n      \"quantity\": 5,\n      \"unit_price\": 12000,\n      \"line_total\": 60000\n    },\n    {\n      \"description\": \"NASI PUTIH\",\n      \"quantity\": 7,\n      \"unit_price\": 10000,\n      \"line_total\": 70000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_clean_08_idx15",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.85,
+    "quality_report": {
+      "width": 576,
+      "height": 864,
+      "blur_score": 561.86,
+      "contrast_std": 30.82,
+      "mean_brightness": 151.76,
+      "estimated_skew_deg": 1.88,
+      "dark_occlusion_ratio": 0.0071,
+      "quality_score": 0.9056,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "auto_deskew(+1.9deg)",
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "SKEWED(+1.9deg)"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 63.0,
+      "tax_amount": null,
+      "grand_total": 70.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 63.0,
+        "raw_primary_value": 63.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.85,
+        "confidence": 0.15,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.53107,
+          "mean_token_prob": 0.78626,
+          "mean_logprob": -0.27284,
+          "max_token_entropy": 0.92985,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "passed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": {
+          "field_name": "subtotal",
+          "trigger_reasons": [
+            "invariant_fail:CORD_TOTAL_EQUATION",
+            "low_token_prob:0.53",
+            "high_entropy:0.93"
+          ],
+          "primary_value": 63.0,
+          "prompt_reread_value": 63000.0,
+          "enhanced_view_value": 63000.0,
+          "reread_confidence": 0.9588,
+          "views_agree": true,
+          "self_corrected": false,
+          "resolved_value": 63.0,
+          "resolution_note": "All views confirmed primary reading"
+        },
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals sum(line_items), but direct token certainty is low (min_tok_p=0.53, max_ent=0.93).",
+        "reasons": [
+          "low_token_prob(0.53)",
+          "high_token_entropy(0.93)",
+          "invariant_failed(CORD_TOTAL_EQUATION)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": null,
+        "raw_primary_value": null,
+        "decision": "ABSTAIN_UNANSWERABLE",
+        "risk_score": 0.85,
+        "confidence": 0.15,
+        "native_abstained": true,
+        "token_uncertainty": {
+          "min_token_prob": 0.67161,
+          "mean_token_prob": 0.89044,
+          "mean_logprob": -0.13279,
+          "max_token_entropy": 0.66808,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "passed_invariants": [],
+        "reread_trace": {
+          "field_name": "tax_amount",
+          "trigger_reasons": [
+            "invariant_fail:CORD_TOTAL_EQUATION",
+            "low_token_prob:0.67",
+            "high_entropy:0.67"
+          ],
+          "primary_value": null,
+          "prompt_reread_value": null,
+          "enhanced_view_value": null,
+          "reread_confidence": 0.85,
+          "views_agree": true,
+          "self_corrected": false,
+          "resolved_value": null,
+          "resolution_note": "Confirmed abstention on unreadable/missing field"
+        },
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Model abstained (field missing or unreadable).",
+        "reasons": [
+          "low_token_prob(0.67)",
+          "high_token_entropy(0.67)",
+          "invariant_failed(CORD_TOTAL_EQUATION)",
+          "evidence_unreadable_region"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 70.0,
+        "raw_primary_value": 70.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.85,
+        "confidence": 0.15,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.64818,
+          "mean_token_prob": 0.88267,
+          "mean_logprob": -0.14458,
+          "max_token_entropy": 0.68883,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "PARTIAL_VISIBLE",
+        "evidence_note": "Moderate visual degradation/uncertainty (min_tok_p=0.65, max_ent=0.69).",
+        "reasons": [
+          "low_token_prob(0.65)",
+          "high_token_entropy(0.69)",
+          "invariant_failed(CORD_TOTAL_EQUATION)"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 70.0,
+        "detail": "grand_total=70.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": false,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 63.0,
+        "observed": 70.0,
+        "detail": "expected=63.00 (or tax-incl 63.00) vs grand_total=70.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 63.0,
+        "observed": 63.0,
+        "detail": "sum(items)=63.00 vs anchor=63.00"
+      }
+    ],
+    "patram_calls": 3,
+    "latency_ms": 45565.49,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "evidence_inferred_from_other_fields",
+      "evidence_unreadable_region",
+      "high_token_entropy(0.67)",
+      "high_token_entropy(0.69)",
+      "high_token_entropy(0.93)",
+      "invariant_failed(CORD_TOTAL_EQUATION)",
+      "low_token_prob(0.53)",
+      "low_token_prob(0.65)",
+      "low_token_prob(0.67)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 63.000,\n  \"tax_amount\": \"UNREADABLE\",\n  \"service_charge\": \"UNREADABLE\",\n  \"discount_amount\": \"UNREADABLE\",\n  \"grand_total\": 70.000,\n  \"line_items\": [\n    {\n      \"description\": \"Lemon Tea (L)\",\n      \"quantity\": 1,\n      \"unit_price\": 25.000,\n      \"line_total\": 25.000\n    },\n    {\n      \"description\": \"Caramel Small\",\n      \"quantity\": 1,\n      \"unit_price\": 38.000,\n      \"line_total\": 38.000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_degraded_03_idx10",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.78,
+    "quality_report": {
+      "width": 656,
+      "height": 916,
+      "blur_score": 589.15,
+      "contrast_std": 50.67,
+      "mean_brightness": 142.54,
+      "estimated_skew_deg": 5.07,
+      "dark_occlusion_ratio": 0.0765,
+      "quality_score": 0.9493,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "auto_deskew(+5.1deg)",
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "SKEWED(+5.1deg)"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 17000.0,
+      "tax_amount": null,
+      "grand_total": 17000.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 17000.0,
+        "raw_primary_value": 17000.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.2889,
+        "confidence": 0.7111,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.71189,
+          "mean_token_prob": 0.85543,
+          "mean_logprob": -0.17043,
+          "max_token_entropy": 0.63715,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "PARTIAL_VISIBLE",
+        "evidence_note": "Moderate visual degradation/uncertainty (min_tok_p=0.71, max_ent=0.64).",
+        "reasons": [
+          "low_token_prob(0.71)",
+          "high_token_entropy(0.64)",
+          "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": null,
+        "raw_primary_value": null,
+        "decision": "ABSTAIN_UNANSWERABLE",
+        "risk_score": 0.78,
+        "confidence": 0.22,
+        "native_abstained": true,
+        "token_uncertainty": {
+          "min_token_prob": 0.85844,
+          "mean_token_prob": 0.95273,
+          "mean_logprob": -0.05096,
+          "max_token_entropy": 0.43472,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": null,
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Model abstained (field missing or unreadable).",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+          "evidence_unreadable_region"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 17000.0,
+        "raw_primary_value": 17000.0,
+        "decision": "AUTO_ACCEPT",
+        "risk_score": 0.01,
+        "confidence": 0.99,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.99825,
+          "mean_token_prob": 0.9991,
+          "mean_logprob": -0.0009,
+          "max_token_entropy": 0.01725,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=1.00, max_ent=0.02, clean local region).",
+        "reasons": [
+          "invariant_verified(3)"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 17000.0,
+        "detail": "grand_total=17000.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 17000.0,
+        "observed": 17000.0,
+        "detail": "expected=17000.00 (or tax-incl 17000.00) vs grand_total=17000.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 17000.0,
+        "observed": 17000.0,
+        "detail": "sum(items)=17000.00 vs anchor=17000.00"
+      }
+    ],
+    "patram_calls": 1,
+    "latency_ms": 25438.38,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+      "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+      "evidence_unreadable_region",
+      "high_token_entropy(0.64)",
+      "low_token_prob(0.71)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 17000,\n  \"tax_amount\": \"UNREADABLE\",\n  \"service_charge\": \"UNREADABLE\",\n  \"discount_amount\": \"UNREADABLE\",\n  \"grand_total\": 17000,\n  \"line_items\": [\n    {\n      \"description\": \"CINNAMON SUGAR\",\n      \"quantity\": 1,\n      \"unit_price\": 17000,\n      \"line_total\": 17000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_degraded_04_idx55",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.68,
+    "quality_report": {
+      "width": 932,
+      "height": 1342,
+      "blur_score": 598.38,
+      "contrast_std": 25.47,
+      "mean_brightness": 165.02,
+      "estimated_skew_deg": 3.2,
+      "dark_occlusion_ratio": 0.0,
+      "quality_score": 0.8741,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "auto_deskew(+3.2deg)",
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "SKEWED(+3.2deg)"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 54.0,
+      "tax_amount": 0.0,
+      "grand_total": 54.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 54.0,
+        "raw_primary_value": 54.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.68,
+        "confidence": 0.32,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.54208,
+          "mean_token_prob": 0.54208,
+          "mean_logprob": -0.61235,
+          "max_token_entropy": 1.39837,
+          "token_count": 1,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals grand_total, but direct token certainty is low (min_tok_p=0.54, max_ent=1.40).",
+        "reasons": [
+          "low_token_prob(0.54)",
+          "high_token_entropy(1.40)",
+          "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 0.0,
+        "raw_primary_value": 0.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.68,
+        "confidence": 0.32,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.74583,
+          "mean_token_prob": 0.74583,
+          "mean_logprob": -0.29325,
+          "max_token_entropy": 1.02507,
+          "token_count": 1,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": null,
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals grand_total - subtotal, but direct token certainty is low (min_tok_p=0.75, max_ent=1.03).",
+        "reasons": [
+          "low_token_prob(0.75)",
+          "high_token_entropy(1.03)",
+          "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 54.0,
+        "raw_primary_value": 54.0,
+        "decision": "AUTO_ACCEPT",
+        "risk_score": 0.01,
+        "confidence": 0.99,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.97131,
+          "mean_token_prob": 0.97131,
+          "mean_logprob": -0.02911,
+          "max_token_entropy": 0.15323,
+          "token_count": 1,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=0.97, max_ent=0.15, clean local region).",
+        "reasons": [
+          "invariant_verified(3)"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 54.0,
+        "detail": "grand_total=54.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 54.0,
+        "observed": 54.0,
+        "detail": "expected=54.00 (or tax-incl 54.00) vs grand_total=54.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 54.0,
+        "observed": 54.0,
+        "detail": "sum(items)=54.00 vs anchor=54.00"
+      }
+    ],
+    "patram_calls": 1,
+    "latency_ms": 38284.67,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+      "evidence_inferred_from_other_fields",
+      "high_token_entropy(1.03)",
+      "high_token_entropy(1.40)",
+      "low_token_prob(0.54)",
+      "low_token_prob(0.75)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 54,\n  \"tax_amount\": 0,\n  \"service_charge\": 0,\n  \"discount_amount\": 0,\n  \"grand_total\": 54,\n  \"line_items\": [\n    {\n      \"description\": \"APPLE CINNAMON PASTRY\",\n      \"quantity\": 1,\n      \"unit_price\": 22,\n      \"line_total\": 22\n    },\n    {\n      \"description\": \"ROYAL CHEESE TART\",\n      \"quantity\": 2,\n      \"unit_price\": 16,\n      \"line_total\": 32\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_degraded_05_idx56",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.85,
+    "quality_report": {
+      "width": 1260,
+      "height": 1798,
+      "blur_score": 582.76,
+      "contrast_std": 33.23,
+      "mean_brightness": 137.99,
+      "estimated_skew_deg": -4.87,
+      "dark_occlusion_ratio": 0.0001,
+      "quality_score": 0.8898,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "auto_deskew(-4.9deg)",
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "SKEWED(-4.9deg)"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 8181.0,
+      "tax_amount": 818.0,
+      "grand_total": 1001.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 8181.0,
+        "raw_primary_value": 8181.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.85,
+        "confidence": 0.15,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.61504,
+          "mean_token_prob": 0.79345,
+          "mean_logprob": -0.25731,
+          "max_token_entropy": 0.9616,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "passed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": {
+          "field_name": "subtotal",
+          "trigger_reasons": [
+            "invariant_fail:CORD_TOTAL_EQUATION",
+            "low_token_prob:0.62",
+            "high_entropy:0.96"
+          ],
+          "primary_value": 8181.0,
+          "prompt_reread_value": 8181.0,
+          "enhanced_view_value": 8181.0,
+          "reread_confidence": 0.85,
+          "views_agree": true,
+          "self_corrected": false,
+          "resolved_value": 8181.0,
+          "resolution_note": "All views confirmed primary reading"
+        },
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals sum(line_items), but direct token certainty is low (min_tok_p=0.62, max_ent=0.96).",
+        "reasons": [
+          "low_token_prob(0.62)",
+          "high_token_entropy(0.96)",
+          "invariant_failed(CORD_TOTAL_EQUATION)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 818.0,
+        "raw_primary_value": 818.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.85,
+        "confidence": 0.15,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.97255,
+          "mean_token_prob": 0.97255,
+          "mean_logprob": -0.02783,
+          "max_token_entropy": 0.18135,
+          "token_count": 1,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "passed_invariants": [],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=0.97, max_ent=0.18, clean local region).",
+        "reasons": [
+          "invariant_failed(CORD_TOTAL_EQUATION)"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 1001.0,
+        "raw_primary_value": 1001.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.85,
+        "confidence": 0.15,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.76605,
+          "mean_token_prob": 0.8617,
+          "mean_logprob": -0.15505,
+          "max_token_entropy": 1.19125,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": {
+          "field_name": "grand_total",
+          "trigger_reasons": [
+            "invariant_fail:CORD_TOTAL_EQUATION",
+            "low_token_prob:0.77",
+            "high_entropy:1.19"
+          ],
+          "primary_value": 1001.0,
+          "prompt_reread_value": 1001.0,
+          "enhanced_view_value": 1001.0,
+          "reread_confidence": 0.85,
+          "views_agree": true,
+          "self_corrected": false,
+          "resolved_value": 1001.0,
+          "resolution_note": "All views confirmed primary reading"
+        },
+        "evidence_status": "PARTIAL_VISIBLE",
+        "evidence_note": "Moderate visual degradation/uncertainty (min_tok_p=0.77, max_ent=1.19).",
+        "reasons": [
+          "low_token_prob(0.77)",
+          "high_token_entropy(1.19)",
+          "invariant_failed(CORD_TOTAL_EQUATION)"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 1001.0,
+        "detail": "grand_total=1001.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": false,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 8998.0,
+        "observed": 1001.0,
+        "detail": "expected=8998.00 (or tax-incl 8181.00) vs grand_total=1001.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 8181.0,
+        "observed": 8181.0,
+        "detail": "sum(items)=8181.00 vs anchor=8181.00"
+      }
+    ],
+    "patram_calls": 3,
+    "latency_ms": 81763.75,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "evidence_inferred_from_other_fields",
+      "high_token_entropy(0.96)",
+      "high_token_entropy(1.19)",
+      "invariant_failed(CORD_TOTAL_EQUATION)",
+      "low_token_prob(0.62)",
+      "low_token_prob(0.77)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 8181,\n  \"tax_amount\": 818,\n  \"service_charge\": 999,\n  \"discount_amount\": 1000,\n  \"grand_total\": 1001,\n  \"line_items\": [\n    {\n      \"description\": \"AIR MINERAL\",\n      \"quantity\": 1,\n      \"unit_price\": 8181,\n      \"line_total\": 8181\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_degraded_06_idx72",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.182,
+    "quality_report": {
+      "width": 920,
+      "height": 1334,
+      "blur_score": 577.09,
+      "contrast_std": 32.41,
+      "mean_brightness": 110.4,
+      "estimated_skew_deg": -2.13,
+      "dark_occlusion_ratio": 0.0065,
+      "quality_score": 0.9138,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "auto_deskew(-2.1deg)",
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "SKEWED(-2.1deg)"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 15909.0,
+      "tax_amount": 1591.0,
+      "grand_total": 17500.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 15909.0,
+        "raw_primary_value": 15909.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.182,
+        "confidence": 0.818,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.88244,
+          "mean_token_prob": 0.90981,
+          "mean_logprob": -0.09497,
+          "max_token_entropy": 0.51974,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "PARTIAL_VISIBLE",
+        "evidence_note": "Moderate visual degradation/uncertainty (min_tok_p=0.88, max_ent=0.52).",
+        "reasons": [
+          "high_token_entropy(0.52)",
+          "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 1591.0,
+        "raw_primary_value": 1591.0,
+        "decision": "AUTO_ACCEPT",
+        "risk_score": 0.01,
+        "confidence": 0.99,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.9806,
+          "mean_token_prob": 0.98757,
+          "mean_logprob": -0.01253,
+          "max_token_entropy": 0.15003,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=0.98, max_ent=0.15, clean local region).",
+        "reasons": [
+          "invariant_verified(1)"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 17500.0,
+        "raw_primary_value": 17500.0,
+        "decision": "AUTO_ACCEPT",
+        "risk_score": 0.01,
+        "confidence": 0.99,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.96325,
+          "mean_token_prob": 0.98071,
+          "mean_logprob": -0.01963,
+          "max_token_entropy": 0.24933,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=0.96, max_ent=0.25, clean local region).",
+        "reasons": [
+          "invariant_verified(3)"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 17500.0,
+        "detail": "grand_total=17500.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 17500.0,
+        "observed": 17500.0,
+        "detail": "expected=17500.00 (or tax-incl 15909.00) vs grand_total=17500.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 15909.0,
+        "observed": 15909.0,
+        "detail": "sum(items)=15909.00 vs anchor=15909.00"
+      }
+    ],
+    "patram_calls": 1,
+    "latency_ms": 33830.38,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+      "high_token_entropy(0.52)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 15909,\n  \"tax_amount\": 1591,\n  \"service_charge\": \"UNREADABLE\",\n  \"discount_amount\": \"UNREADABLE\",\n  \"grand_total\": 17500,\n  \"line_items\": [\n    {\n      \"description\": \"Choco Devil\",\n      \"quantity\": 1,\n      \"unit_price\": 15909,\n      \"line_total\": 15909\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_degraded_07_idx45",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.74,
+    "quality_report": {
+      "width": 910,
+      "height": 1326,
+      "blur_score": 505.19,
+      "contrast_std": 55.72,
+      "mean_brightness": 78.96,
+      "estimated_skew_deg": -5.07,
+      "dark_occlusion_ratio": 0.3141,
+      "quality_score": 0.8904,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "auto_deskew(-5.1deg)",
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "UNDEREXPOSED_DARK",
+        "SKEWED(-5.1deg)",
+        "HEAVY_DARK_OCCLUSION"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 88.0,
+      "tax_amount": null,
+      "grand_total": 88.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 88.0,
+        "raw_primary_value": 88.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.68,
+        "confidence": 0.32,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.65823,
+          "mean_token_prob": 0.80314,
+          "mean_logprob": -0.22802,
+          "max_token_entropy": 0.85565,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals grand_total, but direct token certainty is low (min_tok_p=0.66, max_ent=0.86).",
+        "reasons": [
+          "low_token_prob(0.66)",
+          "high_token_entropy(0.86)",
+          "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": null,
+        "raw_primary_value": null,
+        "decision": "ABSTAIN_UNANSWERABLE",
+        "risk_score": 0.5304,
+        "confidence": 0.4696,
+        "native_abstained": true,
+        "token_uncertainty": {
+          "min_token_prob": 0.67528,
+          "mean_token_prob": 0.89166,
+          "mean_logprob": -0.13098,
+          "max_token_entropy": 0.66276,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": {
+          "field_name": "tax_amount",
+          "trigger_reasons": [
+            "low_token_prob:0.68",
+            "high_entropy:0.66"
+          ],
+          "primary_value": null,
+          "prompt_reread_value": null,
+          "enhanced_view_value": null,
+          "reread_confidence": 0.85,
+          "views_agree": true,
+          "self_corrected": false,
+          "resolved_value": null,
+          "resolution_note": "Confirmed abstention on unreadable/missing field"
+        },
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Model abstained (field missing or unreadable).",
+        "reasons": [
+          "low_token_prob(0.68)",
+          "high_token_entropy(0.66)",
+          "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+          "evidence_unreadable_region",
+          "multiview_confirmed"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 88.0,
+        "raw_primary_value": 88.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.74,
+        "confidence": 0.26,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.99843,
+          "mean_token_prob": 0.99939,
+          "mean_logprob": -0.00061,
+          "max_token_entropy": 0.0145,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "ARITHMETIC_ONLY_UNVERIFIED",
+        "evidence_note": "Arithmetic checks pass, but local visual occlusion detected (local_dark_ink_blot); mathematical consistency cannot verify an occluded value.",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+          "evidence_arithmetic_only_unverified"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 88.0,
+        "detail": "grand_total=88.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 88.0,
+        "observed": 88.0,
+        "detail": "expected=88.00 (or tax-incl 88.00) vs grand_total=88.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 88.0,
+        "observed": 88.0,
+        "detail": "sum(items)=88.00 vs anchor=88.00"
+      }
+    ],
+    "patram_calls": 2,
+    "latency_ms": 71586.24,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+      "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+      "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+      "evidence_arithmetic_only_unverified",
+      "evidence_inferred_from_other_fields",
+      "evidence_unreadable_region",
+      "high_token_entropy(0.66)",
+      "high_token_entropy(0.86)",
+      "low_token_prob(0.66)",
+      "low_token_prob(0.68)",
+      "multiview_confirmed"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 88.000,\n  \"tax_amount\": \"UNREADABLE\",\n  \"service_charge\": \"UNREADABLE\",\n  \"discount_amount\": \"UNREADABLE\",\n  \"grand_total\": 88.000,\n  \"line_items\": [\n    {\n      \"description\": \"Lemon Tea (L).\",\n      \"quantity\": 1,\n      \"unit_price\": 25.000,\n      \"line_total\": 25.000\n    },\n    {\n      \"description\": \"Mike & Ike Original\",\n      \"quantity\": 1,\n      \"unit_price\": 28.000,\n      \"line_total\": 28.000\n    },\n    {\n      \"description\": \"Mike & Berry\",\n      \"quantity\": 1,\n      \"unit_price\": 28.000,\n      \"line_total\": 28.000\n    },\n    {\n      \"description\": \"Rot! Keju Manis.\",\n      \"quantity\": 1,\n      \"unit_price\": 7.000,\n      \"line_total\": 7.000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_degraded_08_idx48",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.85,
+    "quality_report": {
+      "width": 912,
+      "height": 1328,
+      "blur_score": 577.0,
+      "contrast_std": 44.53,
+      "mean_brightness": 103.18,
+      "estimated_skew_deg": 2.49,
+      "dark_occlusion_ratio": 0.1504,
+      "quality_score": 0.9606,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "auto_deskew(+2.5deg)",
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "SKEWED(+2.5deg)",
+        "HEAVY_DARK_OCCLUSION"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 22728.0,
+      "tax_amount": 2.272,
+      "grand_total": 100.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 22728.0,
+        "raw_primary_value": 22.728,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.85,
+        "confidence": 0.15,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.39581,
+          "mean_token_prob": 0.79004,
+          "mean_logprob": -0.31759,
+          "max_token_entropy": 1.66554,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "passed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": {
+          "field_name": "subtotal",
+          "trigger_reasons": [
+            "invariant_fail:CORD_TOTAL_EQUATION,CORD_LINE_SUM_CHECK",
+            "low_token_prob:0.40",
+            "high_entropy:1.67"
+          ],
+          "primary_value": 22.728,
+          "prompt_reread_value": 22728.0,
+          "enhanced_view_value": 22728.0,
+          "reread_confidence": 0.5659,
+          "views_agree": true,
+          "self_corrected": true,
+          "resolved_value": 22728.0,
+          "resolution_note": "Scale-normalized invariant repair: '22.728' -> '22728.0'"
+        },
+        "evidence_status": "PARTIAL_VISIBLE",
+        "evidence_note": "Moderate visual degradation/uncertainty (min_tok_p=0.40, max_ent=1.67).",
+        "reasons": [
+          "low_token_prob(0.40)",
+          "high_token_entropy(1.67)",
+          "invariant_failed(CORD_TOTAL_EQUATION)"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 2.272,
+        "raw_primary_value": 2.272,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.85,
+        "confidence": 0.15,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.9449,
+          "mean_token_prob": 0.97752,
+          "mean_logprob": -0.02303,
+          "max_token_entropy": 0.3104,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "passed_invariants": [],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=0.94, max_ent=0.31, clean local region).",
+        "reasons": [
+          "invariant_failed(CORD_TOTAL_EQUATION)"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 100.0,
+        "raw_primary_value": 100.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.85,
+        "confidence": 0.15,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.47743,
+          "mean_token_prob": 0.82452,
+          "mean_logprob": -0.24773,
+          "max_token_entropy": 1.15175,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": {
+          "field_name": "grand_total",
+          "trigger_reasons": [
+            "invariant_fail:CORD_TOTAL_EQUATION,CORD_LINE_SUM_CHECK",
+            "low_token_prob:0.48",
+            "high_entropy:1.15"
+          ],
+          "primary_value": 100.0,
+          "prompt_reread_value": 75000.0,
+          "enhanced_view_value": 75000.0,
+          "reread_confidence": 0.5,
+          "views_agree": false,
+          "self_corrected": false,
+          "resolved_value": 100.0,
+          "resolution_note": "Views disagreed: primary=100.0, prompt_reread=75000.0, crop_reread=75000.0"
+        },
+        "evidence_status": "PARTIAL_VISIBLE",
+        "evidence_note": "Moderate visual degradation/uncertainty (min_tok_p=0.48, max_ent=1.15).",
+        "reasons": [
+          "low_token_prob(0.48)",
+          "high_token_entropy(1.15)",
+          "invariant_failed(CORD_TOTAL_EQUATION)",
+          "multiview_disagreement"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 100.0,
+        "detail": "grand_total=100.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": false,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 22680.27,
+        "observed": 100.0,
+        "detail": "expected=22680.27 (or tax-incl 22728.00) vs grand_total=100.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 25.0,
+        "observed": 22728.0,
+        "detail": "sum(items)=25.00 vs anchor=22728.00"
+      }
+    ],
+    "patram_calls": 3,
+    "latency_ms": 80001.12,
+    "self_corrected_fields": [
+      "subtotal"
+    ],
+    "summary_reasons": [
+      "high_token_entropy(1.15)",
+      "high_token_entropy(1.67)",
+      "invariant_failed(CORD_TOTAL_EQUATION)",
+      "low_token_prob(0.40)",
+      "low_token_prob(0.48)",
+      "multiview_disagreement"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 22.728,\n  \"tax_amount\": 2.272,\n  \"service_charge\": 25.000,\n  \"discount_amount\": 75.000,\n  \"grand_total\": 100.000,\n  \"line_items\": [\n    {\n      \"description\": \"1X S-Hazelnut KOI Cafe #25,000\",\n      \"quantity\": 1,\n      \"unit_price\": 25.000,\n      \"line_total\": 25.000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_occluded_total_03_idx21",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.68,
+    "quality_report": {
+      "width": 960,
+      "height": 1280,
+      "blur_score": 280.83,
+      "contrast_std": 24.01,
+      "mean_brightness": 136.88,
+      "estimated_skew_deg": 0.0,
+      "dark_occlusion_ratio": 0.0042,
+      "quality_score": 0.9,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "clahe_lighting_norm"
+      ],
+      "flags": []
+    },
+    "extracted_fields": {
+      "subtotal": 38.0,
+      "tax_amount": 3.0,
+      "grand_total": 41.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 38.0,
+        "raw_primary_value": 38.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.68,
+        "confidence": 0.32,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.52709,
+          "mean_token_prob": 0.73633,
+          "mean_logprob": -0.32895,
+          "max_token_entropy": 0.74989,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals grand_total - tax, but direct token certainty is low (min_tok_p=0.53, max_ent=0.75).",
+        "reasons": [
+          "low_token_prob(0.53)",
+          "high_token_entropy(0.75)",
+          "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 3.0,
+        "raw_primary_value": 3.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.68,
+        "confidence": 0.32,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.66079,
+          "mean_token_prob": 0.88388,
+          "mean_logprob": -0.14117,
+          "max_token_entropy": 1.26659,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": null,
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals grand_total - subtotal, but direct token certainty is low (min_tok_p=0.66, max_ent=1.27).",
+        "reasons": [
+          "low_token_prob(0.66)",
+          "high_token_entropy(1.27)",
+          "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 41.0,
+        "raw_primary_value": 41.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.68,
+        "confidence": 0.32,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.72382,
+          "mean_token_prob": 0.90766,
+          "mean_logprob": -0.10802,
+          "max_token_entropy": 0.92017,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals (subtotal - discount + tax), but direct token certainty is low (min_tok_p=0.72, max_ent=0.92).",
+        "reasons": [
+          "low_token_prob(0.72)",
+          "high_token_entropy(0.92)",
+          "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+          "evidence_inferred_from_other_fields"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 41.0,
+        "detail": "grand_total=41.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 41.0,
+        "observed": 41.0,
+        "detail": "expected=41.00 (or tax-incl 38.00) vs grand_total=41.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 38.0,
+        "observed": 38.0,
+        "detail": "sum(items)=38.00 vs anchor=38.00"
+      }
+    ],
+    "patram_calls": 1,
+    "latency_ms": 39681.75,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+      "evidence_inferred_from_other_fields",
+      "high_token_entropy(0.75)",
+      "high_token_entropy(0.92)",
+      "high_token_entropy(1.27)",
+      "low_token_prob(0.53)",
+      "low_token_prob(0.66)",
+      "low_token_prob(0.72)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 38.000,\n  \"tax_amount\": 3.000,\n  \"service_charge\": 0,\n  \"discount_amount\": 0,\n  \"grand_total\": 41.000,\n  \"line_items\": [\n    {\n      \"description\": \"NASI GOR SFD TLR\",\n      \"quantity\": 1,\n      \"unit_price\": 35.000,\n      \"line_total\": 35.000\n    },\n    {\n      \"description\": \"ES TEH TAWAR\",\n      \"quantity\": 1,\n      \"unit_price\": 3.000,\n      \"line_total\": 3.000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_occluded_total_04_idx32",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.78,
+    "quality_report": {
+      "width": 1836,
+      "height": 3264,
+      "blur_score": 142.62,
+      "contrast_std": 86.43,
+      "mean_brightness": 119.21,
+      "estimated_skew_deg": 0.87,
+      "dark_occlusion_ratio": 0.2689,
+      "quality_score": 0.8506,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "HEAVY_DARK_OCCLUSION"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 24.0,
+      "tax_amount": null,
+      "grand_total": null
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 24.0,
+        "raw_primary_value": 24.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.68,
+        "confidence": 0.32,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.57393,
+          "mean_token_prob": 0.80901,
+          "mean_logprob": -0.23594,
+          "max_token_entropy": 0.86433,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals sum(line_items), but direct token certainty is low (min_tok_p=0.57, max_ent=0.86).",
+        "reasons": [
+          "low_token_prob(0.57)",
+          "high_token_entropy(0.86)",
+          "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": null,
+        "raw_primary_value": null,
+        "decision": "ABSTAIN_UNANSWERABLE",
+        "risk_score": 0.78,
+        "confidence": 0.22,
+        "native_abstained": true,
+        "token_uncertainty": {
+          "min_token_prob": 0.92155,
+          "mean_token_prob": 0.97376,
+          "mean_logprob": -0.02732,
+          "max_token_entropy": 0.30482,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [],
+        "reread_trace": null,
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Model abstained (field missing or unreadable).",
+        "reasons": [
+          "evidence_unreadable_region"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": null,
+        "raw_primary_value": null,
+        "decision": "ABSTAIN_UNANSWERABLE",
+        "risk_score": 0.78,
+        "confidence": 0.22,
+        "native_abstained": true,
+        "token_uncertainty": {
+          "min_token_prob": 0.99482,
+          "mean_token_prob": 0.99817,
+          "mean_logprob": -0.00184,
+          "max_token_entropy": 0.04049,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Model abstained (field missing or unreadable).",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+          "evidence_unreadable_region"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 24.0,
+        "observed": 24.0,
+        "detail": "sum(items)=24.00 vs anchor=24.00"
+      }
+    ],
+    "patram_calls": 1,
+    "latency_ms": 39615.64,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+      "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+      "evidence_inferred_from_other_fields",
+      "evidence_unreadable_region",
+      "high_token_entropy(0.86)",
+      "low_token_prob(0.57)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 24.000,\n  \"tax_amount\": \"UNREADABLE\",\n  \"service_charge\": \"UNREADABLE\",\n  \"discount_amount\": \"UNREADABLE\",\n  \"grand_total\": \"UNREADABLE\",\n  \"line_items\": [\n    {\n      \"description\": \"THAI ICED GREEN TEA\",\n      \"quantity\": 1,\n      \"unit_price\": 24.000,\n      \"line_total\": 24.000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_occluded_total_05_idx96",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.74,
+    "quality_report": {
+      "width": 864,
+      "height": 1296,
+      "blur_score": 423.54,
+      "contrast_std": 35.34,
+      "mean_brightness": 143.35,
+      "estimated_skew_deg": -2.05,
+      "dark_occlusion_ratio": 0.0011,
+      "quality_score": 0.9268,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "auto_deskew(-2.0deg)",
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "SKEWED(-2.0deg)"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 41000.0,
+      "tax_amount": 0.0,
+      "grand_total": 41000.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 41000.0,
+        "raw_primary_value": 41000.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.74,
+        "confidence": 0.26,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.8345,
+          "mean_token_prob": 0.91624,
+          "mean_logprob": -0.09147,
+          "max_token_entropy": 0.63236,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "ARITHMETIC_ONLY_UNVERIFIED",
+        "evidence_note": "Arithmetic checks pass, but local visual occlusion detected (local_smudge_or_whiteout_strip); mathematical consistency cannot verify an occluded value.",
+        "reasons": [
+          "low_token_prob(0.83)",
+          "high_token_entropy(0.63)",
+          "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+          "evidence_arithmetic_only_unverified"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 0.0,
+        "raw_primary_value": 0.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.74,
+        "confidence": 0.26,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.97846,
+          "mean_token_prob": 0.97846,
+          "mean_logprob": -0.02178,
+          "max_token_entropy": 0.13153,
+          "token_count": 1,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": null,
+        "evidence_status": "ARITHMETIC_ONLY_UNVERIFIED",
+        "evidence_note": "Arithmetic checks pass, but local visual occlusion detected (local_smudge_or_whiteout_strip); mathematical consistency cannot verify an occluded value.",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+          "evidence_arithmetic_only_unverified"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 41000.0,
+        "raw_primary_value": 41000.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.74,
+        "confidence": 0.26,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.96927,
+          "mean_token_prob": 0.98434,
+          "mean_logprob": -0.0159,
+          "max_token_entropy": 0.2021,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "ARITHMETIC_ONLY_UNVERIFIED",
+        "evidence_note": "Arithmetic checks pass, but local visual occlusion detected (local_smudge_or_whiteout_strip); mathematical consistency cannot verify an occluded value.",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+          "evidence_arithmetic_only_unverified"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 41000.0,
+        "detail": "grand_total=41000.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 41000.0,
+        "observed": 41000.0,
+        "detail": "expected=41000.00 (or tax-incl 41000.00) vs grand_total=41000.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 41000.0,
+        "observed": 41000.0,
+        "detail": "sum(items)=41000.00 vs anchor=41000.00"
+      }
+    ],
+    "patram_calls": 1,
+    "latency_ms": 31939.87,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+      "evidence_arithmetic_only_unverified",
+      "high_token_entropy(0.63)",
+      "low_token_prob(0.83)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 41000,\n  \"tax_amount\": 0,\n  \"service_charge\": 0,\n  \"discount_amount\": 0,\n  \"grand_total\": 41000,\n  \"line_items\": [\n    {\n      \"description\": \"BBQ Chicken\",\n      \"quantity\": 1,\n      \"unit_price\": 41000,\n      \"line_total\": 41000\n    },\n    {\n      \"description\": \"- Tidak Pedas\",\n      \"quantity\": 1,\n      \"unit_price\": 0,\n      \"line_total\": 0\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_occluded_total_06_idx80",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.82,
+    "quality_report": {
+      "width": 432,
+      "height": 648,
+      "blur_score": 744.33,
+      "contrast_std": 69.22,
+      "mean_brightness": 110.14,
+      "estimated_skew_deg": -2.85,
+      "dark_occlusion_ratio": 0.2748,
+      "quality_score": 0.9435,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "auto_deskew(-2.9deg)",
+        "clahe_lighting_norm"
+      ],
+      "flags": [
+        "SKEWED(-2.8deg)",
+        "LOW_RESOLUTION",
+        "HEAVY_DARK_OCCLUSION"
+      ]
+    },
+    "extracted_fields": {
+      "subtotal": 25.0,
+      "tax_amount": null,
+      "grand_total": 25.0
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 25.0,
+        "raw_primary_value": 25.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.68,
+        "confidence": 0.32,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.71114,
+          "mean_token_prob": 0.86487,
+          "mean_logprob": -0.15382,
+          "max_token_entropy": 0.76705,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals grand_total, but direct token certainty is low (min_tok_p=0.71, max_ent=0.77).",
+        "reasons": [
+          "low_token_prob(0.71)",
+          "high_token_entropy(0.77)",
+          "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": null,
+        "raw_primary_value": null,
+        "decision": "ABSTAIN_UNANSWERABLE",
+        "risk_score": 0.82,
+        "confidence": 0.18,
+        "native_abstained": true,
+        "token_uncertainty": {
+          "min_token_prob": 0.84079,
+          "mean_token_prob": 0.94683,
+          "mean_logprob": -0.0579,
+          "max_token_entropy": 0.51741,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_TOTAL_EQUATION"
+        ],
+        "reread_trace": {
+          "field_name": "tax_amount",
+          "trigger_reasons": [
+            "high_entropy:0.52"
+          ],
+          "primary_value": null,
+          "prompt_reread_value": 0.0,
+          "enhanced_view_value": 0.0,
+          "reread_confidence": 0.5,
+          "views_agree": false,
+          "self_corrected": false,
+          "resolved_value": null,
+          "resolution_note": "Preserved primary abstention (crop returned 0.0 without invariant proof); avoiding false non-abstention"
+        },
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Model abstained (field missing or unreadable).",
+        "reasons": [
+          "low_token_prob(0.84)",
+          "high_token_entropy(0.52)",
+          "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+          "evidence_unreadable_region",
+          "multiview_disagreement"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": 25.0,
+        "raw_primary_value": 25.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.74,
+        "confidence": 0.26,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.99867,
+          "mean_token_prob": 0.9992,
+          "mean_logprob": -0.0008,
+          "max_token_entropy": 0.01236,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_POSITIVE_TOTAL",
+          "CORD_TOTAL_EQUATION",
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "ARITHMETIC_ONLY_UNVERIFIED",
+        "evidence_note": "Arithmetic checks pass, but local visual occlusion detected (local_smudge_or_whiteout_strip, local_dark_ink_blot); mathematical consistency cannot verify an occluded value.",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+          "evidence_arithmetic_only_unverified"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_POSITIVE_TOTAL",
+        "description": "Receipt grand_total is strictly positive",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "grand_total"
+        ],
+        "expected": "> 0",
+        "observed": 25.0,
+        "detail": "grand_total=25.0"
+      },
+      {
+        "check_id": "CORD_TOTAL_EQUATION",
+        "description": "Subtotal + Tax + Service - Discount reconciles with Grand Total",
+        "passed": true,
+        "severity": "high",
+        "involved_fields": [
+          "subtotal",
+          "tax_amount",
+          "grand_total"
+        ],
+        "expected": 25.0,
+        "observed": 25.0,
+        "detail": "expected=25.00 (or tax-incl 25.00) vs grand_total=25.00"
+      },
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 25.0,
+        "observed": 25.0,
+        "detail": "sum(items)=25.00 vs anchor=25.00"
+      }
+    ],
+    "patram_calls": 2,
+    "latency_ms": 25394.64,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+      "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+      "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+      "evidence_arithmetic_only_unverified",
+      "evidence_inferred_from_other_fields",
+      "evidence_unreadable_region",
+      "high_token_entropy(0.52)",
+      "high_token_entropy(0.77)",
+      "low_token_prob(0.71)",
+      "low_token_prob(0.84)",
+      "multiview_disagreement"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 25.000,\n  \"tax_amount\": \"UNREADABLE\",\n  \"service_charge\": \"UNREADABLE\",\n  \"discount_amount\": \"UNREADABLE\",\n  \"grand_total\": 25.000,\n  \"line_items\": [\n    {\n      \"description\": \"1 Viet Milk Coffee +Ice +H\",\n      \"quantity\": 1,\n      \"unit_price\": 25.000,\n      \"line_total\": 25.000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_occluded_total_07_idx49",
+    "schema_type": "cord_receipt",
+    "document_decision": "ABSTAIN_UNANSWERABLE",
+    "document_risk_score": 0.78,
+    "quality_report": {
+      "width": 576,
+      "height": 864,
+      "blur_score": 811.19,
+      "contrast_std": 40.23,
+      "mean_brightness": 154.34,
+      "estimated_skew_deg": 0.0,
+      "dark_occlusion_ratio": 0.0042,
+      "quality_score": 0.9636,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "clahe_lighting_norm"
+      ],
+      "flags": []
+    },
+    "extracted_fields": {
+      "subtotal": 23000.0,
+      "tax_amount": null,
+      "grand_total": null
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 23000.0,
+        "raw_primary_value": 23000.0,
+        "decision": "AUTO_ACCEPT",
+        "risk_score": 0.0539,
+        "confidence": 0.9461,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.90379,
+          "mean_token_prob": 0.95154,
+          "mean_logprob": -0.05094,
+          "max_token_entropy": 0.41078,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=0.90, max_ent=0.41, clean local region).",
+        "reasons": [
+          "invariant_verified(1)"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": null,
+        "raw_primary_value": null,
+        "decision": "ABSTAIN_UNANSWERABLE",
+        "risk_score": 0.5304,
+        "confidence": 0.4696,
+        "native_abstained": true,
+        "token_uncertainty": {
+          "min_token_prob": 0.7803,
+          "mean_token_prob": 0.92666,
+          "mean_logprob": -0.0828,
+          "max_token_entropy": 0.55922,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [],
+        "reread_trace": {
+          "field_name": "tax_amount",
+          "trigger_reasons": [
+            "low_token_prob:0.78",
+            "high_entropy:0.56"
+          ],
+          "primary_value": null,
+          "prompt_reread_value": null,
+          "enhanced_view_value": null,
+          "reread_confidence": 0.85,
+          "views_agree": true,
+          "self_corrected": false,
+          "resolved_value": null,
+          "resolution_note": "Confirmed abstention on unreadable/missing field"
+        },
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Model abstained (field missing or unreadable).",
+        "reasons": [
+          "low_token_prob(0.78)",
+          "high_token_entropy(0.56)",
+          "evidence_unreadable_region",
+          "multiview_confirmed"
+        ]
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": null,
+        "raw_primary_value": null,
+        "decision": "ABSTAIN_UNANSWERABLE",
+        "risk_score": 0.78,
+        "confidence": 0.22,
+        "native_abstained": true,
+        "token_uncertainty": {
+          "min_token_prob": 0.98671,
+          "mean_token_prob": 0.99543,
+          "mean_logprob": -0.0046,
+          "max_token_entropy": 0.08297,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Model abstained (field missing or unreadable).",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+          "evidence_unreadable_region"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 23000.0,
+        "observed": 23000.0,
+        "detail": "sum(items)=23000.00 vs anchor=23000.00"
+      }
+    ],
+    "patram_calls": 2,
+    "latency_ms": 33470.79,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+      "evidence_unreadable_region",
+      "high_token_entropy(0.56)",
+      "low_token_prob(0.78)",
+      "multiview_confirmed"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 23000,\n  \"tax_amount\": \"UNREADABLE\",\n  \"service_charge\": \"UNREADABLE\",\n  \"discount_amount\": \"UNREADABLE\",\n  \"grand_total\": \"UNREADABLE\",\n  \"line_items\": [\n    {\n      \"description\": \"1 Ptg's Eggstart\",\n      \"quantity\": 1,\n      \"unit_price\": 12000,\n      \"line_total\": 12000\n    },\n    {\n      \"description\": \"1 Choco Melt\",\n      \"quantity\": 1,\n      \"unit_price\": 11000,\n      \"line_total\": 11000\n    }\n  ]\n}\n```"
+  },
+  {
+    "doc_id": "cord_occluded_total_08_idx83",
+    "schema_type": "cord_receipt",
+    "document_decision": "ESCALATE_REVIEW",
+    "document_risk_score": 0.78,
+    "quality_report": {
+      "width": 864,
+      "height": 1296,
+      "blur_score": 188.97,
+      "contrast_std": 34.48,
+      "mean_brightness": 144.1,
+      "estimated_skew_deg": 0.0,
+      "dark_occlusion_ratio": 0.018,
+      "quality_score": 0.8873,
+      "is_severely_degraded": false,
+      "remediation_applied": [
+        "clahe_lighting_norm"
+      ],
+      "flags": []
+    },
+    "extracted_fields": {
+      "subtotal": 20909.0,
+      "tax_amount": 2091.0,
+      "grand_total": null
+    },
+    "field_audits": {
+      "subtotal": {
+        "field_name": "subtotal",
+        "value": 20909.0,
+        "raw_primary_value": 20909.0,
+        "decision": "ESCALATE_REVIEW",
+        "risk_score": 0.68,
+        "confidence": 0.32,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.58893,
+          "mean_token_prob": 0.78558,
+          "mean_logprob": -0.27369,
+          "max_token_entropy": 0.73549,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "INFERRED_FROM_OTHER_FIELDS",
+        "evidence_note": "Value equals sum(line_items), but direct token certainty is low (min_tok_p=0.59, max_ent=0.74).",
+        "reasons": [
+          "low_token_prob(0.59)",
+          "high_token_entropy(0.74)",
+          "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+          "evidence_inferred_from_other_fields"
+        ]
+      },
+      "tax_amount": {
+        "field_name": "tax_amount",
+        "value": 2091.0,
+        "raw_primary_value": 2091.0,
+        "decision": "AUTO_ACCEPT",
+        "risk_score": 0.0539,
+        "confidence": 0.9461,
+        "native_abstained": false,
+        "token_uncertainty": {
+          "min_token_prob": 0.99188,
+          "mean_token_prob": 0.9937,
+          "mean_logprob": -0.00632,
+          "max_token_entropy": 0.06212,
+          "token_count": 2,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [],
+        "reread_trace": null,
+        "evidence_status": "DIRECT_VISIBLE",
+        "evidence_note": "Direct visual evidence (min_tok_p=0.99, max_ent=0.06, clean local region).",
+        "reasons": []
+      },
+      "grand_total": {
+        "field_name": "grand_total",
+        "value": null,
+        "raw_primary_value": null,
+        "decision": "ABSTAIN_UNANSWERABLE",
+        "risk_score": 0.78,
+        "confidence": 0.22,
+        "native_abstained": true,
+        "token_uncertainty": {
+          "min_token_prob": 0.90956,
+          "mean_token_prob": 0.96968,
+          "mean_logprob": -0.03177,
+          "max_token_entropy": 0.38109,
+          "token_count": 3,
+          "estimated": true
+        },
+        "failed_invariants": [],
+        "passed_invariants": [
+          "CORD_LINE_SUM_CHECK"
+        ],
+        "reread_trace": null,
+        "evidence_status": "UNREADABLE",
+        "evidence_note": "Model abstained (field missing or unreadable).",
+        "reasons": [
+          "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+          "evidence_unreadable_region"
+        ]
+      }
+    },
+    "invariant_results": [
+      {
+        "check_id": "CORD_LINE_SUM_CHECK",
+        "description": "Sum of receipt line items reconciles with Subtotal / Grand Total",
+        "passed": true,
+        "severity": "medium",
+        "involved_fields": [
+          "subtotal",
+          "grand_total"
+        ],
+        "expected": 20909.0,
+        "observed": 20909.0,
+        "detail": "sum(items)=20909.00 vs anchor=20909.00"
+      }
+    ],
+    "patram_calls": 1,
+    "latency_ms": 28597.46,
+    "self_corrected_fields": [],
+    "summary_reasons": [
+      "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+      "arithmetic_consistent_not_visually_verified(UNREADABLE)",
+      "evidence_inferred_from_other_fields",
+      "evidence_unreadable_region",
+      "high_token_entropy(0.74)",
+      "low_token_prob(0.59)"
+    ],
+    "raw_primary_response": "```json\n{\n  \"subtotal\": 20909,\n  \"tax_amount\": 2091,\n  \"service_charge\": 25000,\n  \"discount_amount\": 2000,\n  \"grand_total\": \"UNREADABLE\",\n  \"line_items\": [\n    {\n      \"description\": \"COOKIES AND CREAM\",\n      \"quantity\": 1,\n      \"unit_price\": 20909,\n      \"line_total\": 20909\n    }\n  ]\n}\n```"
+  }
+]

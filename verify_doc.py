@@ -29,6 +29,11 @@ def main() -> None:
     parser.add_argument("--load-in-4bit", action="store_true")
     parser.add_argument("--vllm-url", default="http://localhost:8000/v1")
     parser.add_argument(
+        "--preset",
+        choices=["M3_invariants", "M4_full_satyapatra", "M4_improved_reread", "M5_evidence_aware"],
+        default="M5_evidence_aware",
+    )
+    parser.add_argument(
         "--calibration",
         default="",
         help="Optional path to conformal_calibration.json produced by run_eval.py",
@@ -48,12 +53,12 @@ def main() -> None:
 
     pipeline = SatyaPatraPipeline(
         backend=backend,
-        config=PipelineConfig.preset("M4_full_satyapatra", conformal=conformal),
+        config=PipelineConfig.preset(args.preset, conformal=conformal),
     )
     audit = pipeline.verify_document(image=img_path, doc_id=img_path.stem, schema_type=args.schema)
 
-    print("\n" + "=" * 76)
-    print(f"SATYAPATRA AUDIT REPORT | doc={audit.doc_id} | schema={audit.schema_type}")
+    print("\n" + "=" * 96)
+    print(f"SATYAPATRA AUDIT REPORT | doc={audit.doc_id} | schema={audit.schema_type} | preset={args.preset}")
     print(f"OVERALL DECISION : {audit.document_decision.value}")
     print(f"MAX FIELD RISK   : {audit.document_risk_score:.3f}  |  PATRAM CALLS: {audit.patram_calls}  |  LATENCY: {audit.latency_ms:.0f} ms")
     print(f"IMAGE QUALITY    : {audit.quality_report.quality_score:.2f} (blur={audit.quality_report.blur_score}, skew={audit.quality_report.estimated_skew_deg:+.1f}deg)")
@@ -61,14 +66,13 @@ def main() -> None:
         print(f"AUTO-REMEDIATION : {', '.join(audit.quality_report.remediation_applied)}")
     if audit.self_corrected_fields:
         print(f"SELF-CORRECTED   : {', '.join(audit.self_corrected_fields)}")
-    print("-" * 76)
-    print(f"{'FIELD':<18} {'STATUS':<22} {'RISK':>6}  {'VALUE':<24} REASONS")
-    print("-" * 76)
+    print("-" * 96)
+    print(f"{'FIELD':<18} {'STATUS':<22} {'EVIDENCE':<26} {'RISK':>6}  {'VALUE':<20}")
+    print("-" * 96)
     for fname, fa in audit.field_audits.items():
         val_str = str(fa.value) if fa.value is not None else "<ABSTAIN>"
-        reasons_str = ", ".join(fa.reasons[:3])
-        print(f"{fname:<18} {fa.decision.value:<22} {fa.risk_score:>6.3f}  {val_str:<24} {reasons_str}")
-    print("=" * 76)
+        print(f"{fname:<18} {fa.decision.value:<22} {fa.evidence_status.value:<26} {fa.risk_score:>6.3f}  {val_str:<20}")
+    print("=" * 96)
 
     if audit.invariant_results:
         print("\nDETERMINISTIC INVARIANT CHECKS:")

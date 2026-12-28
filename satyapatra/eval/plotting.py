@@ -17,10 +17,12 @@ _MODE_LABELS = {
     "M1_native_abstention": "M1: +OCR 3.0 Abstention",
     "M2_token_logprob": "M2: +Token LogProbs",
     "M3_invariants": "M3: +Math/GST Invariants",
-    "M4_full_satyapatra": "M4: Full SatyaPatra",
+    "M4_full_satyapatra": "M4: Legacy Re-Read",
+    "M4_improved_reread": "M4+: Improved Re-Read",
+    "M5_evidence_aware": "M5: Evidence-Aware",
 }
 
-_COLORS = ["#dc2626", "#f59e0b", "#3b82f6", "#8b5cf6", "#059669"]
+_COLORS = ["#dc2626", "#f59e0b", "#3b82f6", "#8b5cf6", "#059669", "#0d9488", "#1d4ed8"]
 
 
 def generate_eval_plots(

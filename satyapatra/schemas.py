@@ -15,6 +15,16 @@ class Decision(str, Enum):
     ESCALATE_REVIEW = "ESCALATE_REVIEW"
 
 
+class VisualEvidenceStatus(str, Enum):
+    """Distinguishes direct visual proof from algebraic inference or unverified arithmetic closure."""
+
+    DIRECT_VISIBLE = "DIRECT_VISIBLE"
+    PARTIAL_VISIBLE = "PARTIAL_VISIBLE"
+    UNREADABLE = "UNREADABLE"
+    INFERRED_FROM_OTHER_FIELDS = "INFERRED_FROM_OTHER_FIELDS"
+    ARITHMETIC_ONLY_UNVERIFIED = "ARITHMETIC_ONLY_UNVERIFIED"
+
+
 class ImageQualityReport(BaseModel):
     """Layer 0 deterministic pre-read image quality assessment."""
 
@@ -129,6 +139,8 @@ class FieldAudit(BaseModel):
     failed_invariants: List[str] = Field(default_factory=list)
     passed_invariants: List[str] = Field(default_factory=list)
     reread_trace: Optional[ReReadTrace] = None
+    evidence_status: VisualEvidenceStatus = VisualEvidenceStatus.DIRECT_VISIBLE
+    evidence_note: str = ""
     reasons: List[str] = Field(default_factory=list)
 
 

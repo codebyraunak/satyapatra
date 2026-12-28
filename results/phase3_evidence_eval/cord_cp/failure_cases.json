@@ -1,0 +1,430 @@
+[
+  {
+    "doc_id": "cord_clean_03_idx91",
+    "category": "cord_clean",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 21000.0,
+    "pred_value": 21.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.8614,
+    "reasons": [
+      "low_token_prob(0.53)",
+      "high_token_entropy(1.02)",
+      "invariant_failed(CORD_LINE_SUM_CHECK)",
+      "evidence_inferred_from_other_fields"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_04_idx65",
+    "category": "cord_clean",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 13000.0,
+    "pred_value": 13000.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.2954,
+    "reasons": [
+      "low_token_prob(0.82)",
+      "high_token_entropy(0.53)",
+      "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+      "moderate_scan_degradation(Q=0.63)"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_04_idx65",
+    "category": "cord_clean",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 13000.0,
+    "pred_value": 13000.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.0876,
+    "reasons": [
+      "invariant_verified(3)",
+      "moderate_scan_degradation(Q=0.63)"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_05_idx50",
+    "category": "cord_clean",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 17727.0,
+    "pred_value": 17727.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.1519,
+    "reasons": [
+      "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+      "moderate_scan_degradation(Q=0.60)"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_05_idx50",
+    "category": "cord_clean",
+    "field_name": "tax_amount",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 1773.0,
+    "pred_value": 1773.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.1446,
+    "reasons": [
+      "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+      "moderate_scan_degradation(Q=0.60)"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_05_idx50",
+    "category": "cord_clean",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 19500.0,
+    "pred_value": 19500.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.215,
+    "reasons": [
+      "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)",
+      "moderate_scan_degradation(Q=0.60)"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_06_idx1",
+    "category": "cord_clean",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 91000.0,
+    "pred_value": 91000.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.8298,
+    "reasons": [
+      "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+      "evidence_arithmetic_only_unverified",
+      "severe_scan_degradation(Q=0.59)"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_07_idx70",
+    "category": "cord_clean",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 1343000.0,
+    "pred_value": 1343000.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.0603,
+    "reasons": [
+      "invariant_verified(2)"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_07_idx70",
+    "category": "cord_clean",
+    "field_name": "tax_amount",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 142358.0,
+    "pred_value": 142358.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.0603,
+    "reasons": [
+      "invariant_verified(1)"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_07_idx70",
+    "category": "cord_clean",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 1565938.0,
+    "pred_value": 1565938.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.0603,
+    "reasons": [
+      "invariant_verified(3)"
+    ]
+  },
+  {
+    "doc_id": "cord_clean_08_idx15",
+    "category": "cord_clean",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 63000.0,
+    "pred_value": 70.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.65)",
+      "high_token_entropy(0.69)",
+      "invariant_failed(CORD_TOTAL_EQUATION)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_03_idx10",
+    "category": "cord_degraded",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 17000.0,
+    "pred_value": 17000.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.2889,
+    "reasons": [
+      "low_token_prob(0.71)",
+      "high_token_entropy(0.64)",
+      "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_03_idx10",
+    "category": "cord_degraded",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 17000.0,
+    "pred_value": 17000.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.01,
+    "reasons": [
+      "invariant_verified(3)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_04_idx55",
+    "category": "cord_degraded",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 54000.0,
+    "pred_value": 54.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.01,
+    "reasons": [
+      "invariant_verified(3)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_05_idx56",
+    "category": "cord_degraded",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 8181.0,
+    "pred_value": 8181.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.62)",
+      "high_token_entropy(0.96)",
+      "invariant_failed(CORD_TOTAL_EQUATION)",
+      "evidence_inferred_from_other_fields"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_05_idx56",
+    "category": "cord_degraded",
+    "field_name": "tax_amount",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 818.0,
+    "pred_value": 818.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "invariant_failed(CORD_TOTAL_EQUATION)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_05_idx56",
+    "category": "cord_degraded",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 8999.0,
+    "pred_value": 1001.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.77)",
+      "high_token_entropy(1.19)",
+      "invariant_failed(CORD_TOTAL_EQUATION)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_06_idx72",
+    "category": "cord_degraded",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 15909.0,
+    "pred_value": 15909.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.182,
+    "reasons": [
+      "high_token_entropy(0.52)",
+      "arithmetic_consistent_not_visually_verified(PARTIAL_VISIBLE)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_06_idx72",
+    "category": "cord_degraded",
+    "field_name": "tax_amount",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 1591.0,
+    "pred_value": 1591.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.01,
+    "reasons": [
+      "invariant_verified(1)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_06_idx72",
+    "category": "cord_degraded",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 17500.0,
+    "pred_value": 17500.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.01,
+    "reasons": [
+      "invariant_verified(3)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_07_idx45",
+    "category": "cord_degraded",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 88000.0,
+    "pred_value": 88.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.74,
+    "reasons": [
+      "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+      "evidence_arithmetic_only_unverified"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_08_idx48",
+    "category": "cord_degraded",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 22728.0,
+    "pred_value": 22728.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.40)",
+      "high_token_entropy(1.67)",
+      "invariant_failed(CORD_TOTAL_EQUATION)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_08_idx48",
+    "category": "cord_degraded",
+    "field_name": "tax_amount",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 2272.0,
+    "pred_value": 2.272,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "invariant_failed(CORD_TOTAL_EQUATION)"
+    ]
+  },
+  {
+    "doc_id": "cord_degraded_08_idx48",
+    "category": "cord_degraded",
+    "field_name": "grand_total",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 25000.0,
+    "pred_value": 100.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.85,
+    "reasons": [
+      "low_token_prob(0.48)",
+      "high_token_entropy(1.15)",
+      "invariant_failed(CORD_TOTAL_EQUATION)",
+      "multiview_disagreement"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_04_idx32",
+    "category": "cord_occluded_total",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 24000.0,
+    "pred_value": 24.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.68,
+    "reasons": [
+      "low_token_prob(0.57)",
+      "high_token_entropy(0.86)",
+      "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+      "evidence_inferred_from_other_fields"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_05_idx96",
+    "category": "cord_occluded_total",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 41000.0,
+    "pred_value": 41000.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.74,
+    "reasons": [
+      "low_token_prob(0.83)",
+      "high_token_entropy(0.63)",
+      "arithmetic_consistent_not_visually_verified(ARITHMETIC_ONLY_UNVERIFIED)",
+      "evidence_arithmetic_only_unverified"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_06_idx80",
+    "category": "cord_occluded_total",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 25000.0,
+    "pred_value": 25.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.68,
+    "reasons": [
+      "low_token_prob(0.71)",
+      "high_token_entropy(0.77)",
+      "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+      "evidence_inferred_from_other_fields"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_07_idx49",
+    "category": "cord_occluded_total",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 23000.0,
+    "pred_value": 23000.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.0539,
+    "reasons": [
+      "invariant_verified(1)"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_08_idx83",
+    "category": "cord_occluded_total",
+    "field_name": "subtotal",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 20909.0,
+    "pred_value": 20909.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.68,
+    "reasons": [
+      "low_token_prob(0.59)",
+      "high_token_entropy(0.74)",
+      "arithmetic_consistent_not_visually_verified(INFERRED_FROM_OTHER_FIELDS)",
+      "evidence_inferred_from_other_fields"
+    ]
+  },
+  {
+    "doc_id": "cord_occluded_total_08_idx83",
+    "category": "cord_occluded_total",
+    "field_name": "tax_amount",
+    "failure_type": "FALSE_ESCALATION_OR_ABSTENTION",
+    "gt_value": 2091.0,
+    "pred_value": 2091.0,
+    "decision": "ESCALATE_REVIEW",
+    "risk_score": 0.0539,
+    "reasons": []
+  }
+]
